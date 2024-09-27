@@ -25,6 +25,12 @@ in
       position x=1920 y=0
     }
 
+    output "DP-4" {
+      mode "3840x2160@60.000"
+      scale 2.0
+      position x=0 y=0
+    }
+
     layout {
       gaps 2
       center-focused-column "never"
@@ -42,8 +48,8 @@ in
       focus-ring {
         // off
         width 2
-        active-color "#353c4a"
-        inactive-color "#20242c"
+        active-color "#${palette.night3}"
+        inactive-color "#${palette.night0}"
       }
 
       border {
@@ -57,6 +63,7 @@ in
     }
 
     spawn-at-startup "waybar"
+    spawn-at-startup "swaybg" "-c" "${palette.night0}"
     prefer-no-csd
     screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
     // screenshot-path null
@@ -70,8 +77,7 @@ in
       // Launch apps
       Mod+Return { spawn "alacritty"; }
       Mod+C { spawn "google-chrome-stable"; }
-      Mod+R { spawn "sh" "-c" "tofi-drun | xargs swaymsg exec --"; }
-      Mod+Shift+R { spawn "sh" "-c" "tofi-run | xargs swaymsg exec --"; }
+      Mod+R { spawn "fuzzel"; }
 
       // Function keys
       XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }

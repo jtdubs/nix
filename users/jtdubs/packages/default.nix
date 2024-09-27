@@ -3,6 +3,7 @@
   imports = [
     ./alacritty
     ./btop
+    ./fuzzel
     ./mako
     ./neovim
     ./niri
@@ -43,7 +44,7 @@
     appimage-run # run appimage apps
     remmina # windows remote desktop
 
-    # sway utils
+    # wayland utils
     brightnessctl # backlight control
     grim # screenshot tool
     pavucontrol # pulseaudio sound ui
@@ -52,6 +53,8 @@
     wlay # output manager
     iwgtk # gui frontend for iwd
     wdisplays # wayland display config
+    fuzzel
+    swaybg
   ]) ++ (with unstable; [
 
     inkscape # vector graphics
