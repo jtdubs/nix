@@ -7,9 +7,10 @@ in
     {
         "layer": "top",
         "position": "top",
-        "height": 24,
+        "height": 27,
         "spacing": 4,
         "modules-left": [
+            "niri/workspaces",
             "sway/workspaces",
             "sway/mode"
         ],

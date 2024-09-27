@@ -1,4 +1,4 @@
-{ stable, ... }:
+{ stable, unstable, ... }:
 {
   programs.zsh.enable = true;
   programs.sway.enable = true;
@@ -18,5 +18,7 @@
     wl-clipboard # wayland clipboard utils
     unzip
     usbutils
-  ];
+    niri # window manager experiment
+  ] ++ (with unstable; [
+  ]);
 }

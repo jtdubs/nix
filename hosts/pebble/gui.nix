@@ -1,4 +1,4 @@
-{ stable, ... }:
+{ stable, unstable, ... }:
 {
   # GUI
   services = {
@@ -13,7 +13,10 @@
       };
     };
     displayManager = {
-      sessionPackages = [ stable.sway ];
+      sessionPackages = [
+        stable.niri
+        stable.sway
+      ];
     };
   };
   hardware = {

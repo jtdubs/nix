@@ -1,4 +1,4 @@
-{ config, stable, ... }:
+{ config, unstable, ... }:
 let
   palette = config.colorScheme.palette;
 in
@@ -7,5 +7,5 @@ in
     ./waybar.config.nix
     ./waybar.style.nix
   ];
-  home.packages = [ stable.waybar ];
+  home.packages = [ unstable.waybar ];
 }

@@ -5,6 +5,7 @@
     ./btop
     ./mako
     ./neovim
+    ./niri
     ./swaylock
     ./sway
     ./tmux
