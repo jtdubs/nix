@@ -19,6 +19,11 @@ in
       }
     }
 
+    cursor {
+        xcursor-theme "adwaita"
+        xcursor-size 12
+    }
+
     output "eDP-1" {
       mode "2256x1504@59.999"
       scale 2.0

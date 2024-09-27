@@ -4,7 +4,7 @@
   home.pointerCursor = {
     name = "Adwaita";
     package = stable.gnome.adwaita-icon-theme;
-    size = 24;
+    size = 12;
     x11 = {
       enable = true;
       defaultCursor = "Adwaita";
