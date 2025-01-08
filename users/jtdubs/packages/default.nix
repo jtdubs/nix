@@ -59,6 +59,6 @@
 
     inkscape # vector graphics
     blender # 3d modeling
-    nerdfonts # fonts
+    nerd-fonts.fira-code # fonts
   ]);
 }

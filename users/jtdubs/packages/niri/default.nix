@@ -4,6 +4,10 @@ let
 in
 {
   xdg.configFile."niri/config.kdl".text = ''
+    hotkey-overlay {
+      skip-at-startup
+    }
+
     input {
       keyboard {
         xkb {
