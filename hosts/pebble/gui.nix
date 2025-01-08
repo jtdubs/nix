@@ -21,9 +21,8 @@
   };
   hardware = {
     enableAllFirmware = true;
-    opengl = {
+    graphics = {
       enable = true;
-      driSupport = true;
     };
   };
 }
