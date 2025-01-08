@@ -18,7 +18,6 @@
       t = "tmux new-session -A -s";
       df = "duf";
       ps = "procs";
-      grep = "rg";
     };
     initExtra = ''
       bindkey "''${key[Up]}" up-line-or-search
