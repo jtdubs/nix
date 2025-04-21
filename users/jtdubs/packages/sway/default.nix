@@ -75,7 +75,22 @@ in
         scale_filter smart
     }
 
-    output "DP-4" {
+    output "DP-3" {
+        mode 3840x2160@60Hz
+        position 0 0
+        scale 2
+        scale_filter smart
+    }
+
+
+    output "DP-8" {
+        mode 3840x2160@60Hz
+        position 0 0
+        scale 2
+        scale_filter smart
+    }
+
+    output "DP-9" {
         mode 3840x2160@60Hz
         position 0 0
         scale 2

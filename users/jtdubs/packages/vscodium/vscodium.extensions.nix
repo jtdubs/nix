@@ -16,7 +16,7 @@
     polymeilex.wgsl
     ms-vscode.cpptools-extension-pack
     ms-vscode.cpptools-themes
-    ms-python.vscode-pylance
+    # ms-python.vscode-pylance
     ms-python.python
     ms-python.debugpy
   ];
