@@ -1,0 +1,29 @@
+{
+  "userSettings": {
+    "customThemeSeedsDark": {
+      "background": "#${palette.night0}",
+      "foregroundOverride": "#${palette.snow0}",
+      "primary": "#${palette.frost3}"
+    },
+    "globalPermissionGrants": {
+      "allow": [
+        "command(file)",
+        "command(git add)",
+        "command(git diff)",
+        "command(git ls-files)",
+        "command(git status)",
+        "command(grep)",
+        "command(head)",
+        "command(ls)",
+        "unsandboxed(diff)",
+        "unsandboxed(echo)",
+        "unsandboxed(file)",
+        "unsandboxed(grep)",
+        "unsandboxed(ls)",
+        "unsandboxed(sqlite3)",
+        "unsandboxed(which)"
+      ]
+    },
+    "themeMode": "THEME_MODE_DARK"
+  }
+}
