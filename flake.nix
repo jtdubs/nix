@@ -15,6 +15,11 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -24,6 +29,7 @@
       nixpkgs-unstable,
       home-manager,
       disko,
+      nix-vscode-extensions,
       ...
     }@inputs:
     let
@@ -56,7 +62,10 @@
           };
           modules = [
             {
-              nixpkgs.overlays = [ unstableOverlay ];
+              nixpkgs.overlays = [
+                unstableOverlay
+                nix-vscode-extensions.overlays.default
+              ];
               nixpkgs.config.allowUnfree = true;
             }
             disko.nixosModules.disko

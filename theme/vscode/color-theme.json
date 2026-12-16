@@ -1,0 +1,1356 @@
+{
+  "name": "Custom Theme",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "focusBorder": "#${palette.night1}",
+    "foreground": "#${palette.snow0}",
+    "activityBar.background": "#${palette.night0}",
+    "activityBar.dropBackground": "#${palette.night1}",
+    "activityBar.foreground": "#${palette.snow0}",
+    "activityBar.activeBorder": "#${palette.frost1}",
+    "activityBar.activeBackground": "#${palette.night1}",
+    "activityBarBadge.background": "#${palette.frost1}",
+    "activityBarBadge.foreground": "#${palette.night0}",
+    "badge.foreground": "#${palette.night0}",
+    "badge.background": "#${palette.frost1}",
+    "button.background": "#${palette.frost1}ee",
+    "button.foreground": "#${palette.night0}",
+    "button.hoverBackground": "#${palette.frost1}",
+    "button.secondaryBackground": "#${palette.night2}",
+    "button.secondaryForeground": "#${palette.snow0}",
+    "button.secondaryHoverBackground": "#${palette.night3}",
+    "charts.red": "#${palette.auroraRed}",
+    "charts.blue": "#${palette.frost2}",
+    "charts.yellow": "#${palette.auroraYellow}",
+    "charts.orange": "#${palette.auroraOrange}",
+    "charts.green": "#${palette.auroraGreen}",
+    "charts.purple": "#${palette.auroraPurple}",
+    "charts.foreground": "#${palette.snow0}",
+    "charts.lines": "#${palette.frost1}",
+    "debugConsole.infoForeground": "#${palette.frost1}",
+    "debugConsole.warningForeground": "#${palette.auroraYellow}",
+    "debugConsole.errorForeground": "#${palette.auroraRed}",
+    "debugConsole.sourceForeground": "#616e88",
+    "debugConsoleInputIcon.foreground": "#${palette.frost2}",
+    "debugExceptionWidget.background": "#${palette.night3}",
+    "debugExceptionWidget.border": "#${palette.night0}",
+    "debugToolBar.background": "#${palette.night1}",
+    "descriptionForeground": "#${palette.snow0}e6",
+    "diffEditor.insertedTextBackground": "#${palette.frost2}33",
+    "diffEditor.removedTextBackground": "#${palette.auroraRed}4d",
+    "dropdown.background": "#${palette.night1}",
+    "dropdown.border": "#${palette.night1}",
+    "dropdown.foreground": "#${palette.snow0}",
+    "editorActiveLineNumber.foreground": "#${palette.snow0}cc",
+    "editorCursor.foreground": "#${palette.snow0}",
+    "editorHint.border": "#${palette.auroraYellow}00",
+    "editorHint.foreground": "#${palette.auroraYellow}",
+    "editorIndentGuide.background": "#${palette.night2}b3",
+    "editorIndentGuide.activeBackground": "#${palette.night3}",
+    "editorInlayHint.background": "#${palette.night2}",
+    "editorInlayHint.foreground": "#${palette.snow0}",
+    "editorLineNumber.foreground": "#${palette.night3}",
+    "editorLineNumber.activeForeground": "#${palette.snow0}",
+    "editorWhitespace.foreground": "#${palette.night3}b3",
+    "editorWidget.background": "#${palette.night0}",
+    "editorWidget.border": "#${palette.night1}",
+    "editor.background": "#${palette.night0}",
+    "editor.foreground": "#${palette.snow0}",
+    "editor.hoverHighlightBackground": "#${palette.night1}",
+    "editor.findMatchBackground": "#${palette.frost1}66",
+    "editor.findMatchHighlightBackground": "#${palette.frost1}33",
+    "editor.findRangeHighlightBackground": "#${palette.frost1}33",
+    "editor.lineHighlightBackground": "#${palette.night1}",
+    "editor.lineHighlightBorder": "#${palette.night1}",
+    "editor.inactiveSelectionBackground": "#${palette.night2}cc",
+    "editor.inlineValuesBackground": "#${palette.night3}",
+    "editor.inlineValuesForeground": "#${palette.snow2}",
+    "editor.selectionBackground": "#${palette.night2}cc",
+    "editor.selectionHighlightBackground": "#${palette.night2}cc",
+    "editor.rangeHighlightBackground": "#${palette.night2}52",
+    "editor.wordHighlightBackground": "#${palette.frost2}66",
+    "editor.wordHighlightStrongBackground": "#${palette.frost2}99",
+    "editor.stackFrameHighlightBackground": "#${palette.frost3}",
+    "editor.focusedStackFrameHighlightBackground": "#${palette.frost3}",
+    "editorError.foreground": "#${palette.auroraRed}",
+    "editorError.border": "#${palette.auroraRed}00",
+    "editorWarning.foreground": "#${palette.auroraYellow}",
+    "editorWarning.border": "#${palette.auroraYellow}00",
+    "editorBracketMatch.background": "#${palette.night0}00",
+    "editorBracketMatch.border": "#${palette.frost1}",
+    "editorBracketHighlight.foreground1": "#${palette.frost0}",
+    "editorBracketHighlight.foreground2": "#${palette.frost1}",
+    "editorBracketHighlight.foreground3": "#${palette.frost2}",
+    "editorBracketHighlight.foreground4": "#${palette.frost3}",
+    "editorBracketHighlight.foreground5": "#${palette.frost0}",
+    "editorBracketHighlight.foreground6": "#${palette.frost1}",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#${palette.auroraRed}",
+    "editorCodeLens.foreground": "#${palette.night3}",
+    "editorGroup.background": "#${palette.night0}",
+    "editorGroup.border": "#${palette.night1}01",
+    "editorGroup.dropBackground": "#${palette.night1}99",
+    "editorGroupHeader.border": "#${palette.night1}00",
+    "editorGroupHeader.noTabsBackground": "#${palette.night0}",
+    "editorGroupHeader.tabsBackground": "#${palette.night0}",
+    "editorGroupHeader.tabsBorder": "#${palette.night1}00",
+    "editorGutter.background": "#${palette.night0}",
+    "editorGutter.modifiedBackground": "#${palette.auroraYellow}",
+    "editorGutter.addedBackground": "#${palette.auroraGreen}",
+    "editorGutter.deletedBackground": "#${palette.auroraRed}",
+    "editorHoverWidget.background": "#${palette.night1}",
+    "editorHoverWidget.border": "#${palette.night1}",
+    "editorLink.activeForeground": "#${palette.frost1}",
+    "editorMarkerNavigation.background": "#${palette.frost3}c0",
+    "editorMarkerNavigationError.background": "#${palette.auroraRed}c0",
+    "editorMarkerNavigationWarning.background": "#${palette.auroraYellow}c0",
+    "editorOverviewRuler.border": "#${palette.night1}",
+    "editorOverviewRuler.currentContentForeground": "#${palette.night1}",
+    "editorOverviewRuler.incomingContentForeground": "#${palette.night1}",
+    "editorOverviewRuler.findMatchForeground": "#${palette.frost1}66",
+    "editorOverviewRuler.rangeHighlightForeground": "#${palette.frost1}66",
+    "editorOverviewRuler.selectionHighlightForeground": "#${palette.frost1}66",
+    "editorOverviewRuler.wordHighlightForeground": "#${palette.frost1}66",
+    "editorOverviewRuler.wordHighlightStrongForeground": "#${palette.frost1}66",
+    "editorOverviewRuler.modifiedForeground": "#${palette.auroraYellow}",
+    "editorOverviewRuler.addedForeground": "#${palette.auroraGreen}",
+    "editorOverviewRuler.deletedForeground": "#${palette.auroraRed}",
+    "editorOverviewRuler.errorForeground": "#${palette.auroraRed}",
+    "editorOverviewRuler.warningForeground": "#${palette.auroraYellow}",
+    "editorOverviewRuler.infoForeground": "#${palette.frost2}",
+    "editorRuler.foreground": "#${palette.night2}",
+    "editorSuggestWidget.background": "#${palette.night0}",
+    "editorSuggestWidget.border": "#${palette.night1}",
+    "editorSuggestWidget.foreground": "#${palette.snow0}",
+    "editorSuggestWidget.focusHighlightForeground": "#${palette.frost1}",
+    "editorSuggestWidget.highlightForeground": "#${palette.frost1}",
+    "editorSuggestWidget.selectedBackground": "#${palette.night2}",
+    "editorSuggestWidget.selectedForeground": "#${palette.snow0}",
+    "extensionButton.prominentForeground": "#${palette.snow0}",
+    "extensionButton.prominentBackground": "#${palette.night2}",
+    "extensionButton.prominentHoverBackground": "#${palette.night3}",
+    "errorForeground": "#${palette.auroraRed}",
+    "gitDecoration.modifiedResourceForeground": "#${palette.auroraYellow}",
+    "gitDecoration.deletedResourceForeground": "#${palette.auroraRed}",
+    "gitDecoration.untrackedResourceForeground": "#${palette.auroraGreen}",
+    "gitDecoration.ignoredResourceForeground": "#${palette.snow0}66",
+    "gitDecoration.conflictingResourceForeground": "#${palette.frost3}",
+    "gitDecoration.submoduleResourceForeground": "#${palette.frost0}",
+    "gitDecoration.stageDeletedResourceForeground": "#${palette.auroraRed}",
+    "gitDecoration.stageModifiedResourceForeground": "#${palette.auroraYellow}",
+    "input.background": "#${palette.night1}",
+    "input.foreground": "#${palette.snow0}",
+    "input.placeholderForeground": "#${palette.snow0}99",
+    "input.border": "#${palette.night1}",
+    "inputOption.activeBackground": "#${palette.frost3}",
+    "inputOption.activeBorder": "#${palette.frost3}",
+    "inputOption.activeForeground": "#${palette.snow2}",
+    "inputValidation.errorBackground": "#${palette.auroraRed}",
+    "inputValidation.errorBorder": "#${palette.auroraRed}",
+    "inputValidation.infoBackground": "#${palette.frost2}",
+    "inputValidation.infoBorder": "#${palette.frost2}",
+    "inputValidation.warningBackground": "#${palette.auroraOrange}",
+    "inputValidation.warningBorder": "#${palette.auroraOrange}",
+    "keybindingLabel.background": "#${palette.night3}",
+    "keybindingLabel.border": "#${palette.night3}",
+    "keybindingLabel.bottomBorder": "#${palette.night3}",
+    "keybindingLabel.foreground": "#${palette.snow0}",
+    "list.activeSelectionBackground": "#${palette.frost1}",
+    "list.activeSelectionForeground": "#${palette.night0}",
+    "list.inactiveSelectionBackground": "#${palette.night2}",
+    "list.inactiveSelectionForeground": "#${palette.snow0}",
+    "list.inactiveFocusBackground": "#${palette.night2}cc",
+    "list.hoverForeground": "#${palette.snow2}",
+    "list.focusForeground": "#${palette.snow0}",
+    "list.focusBackground": "#${palette.frost1}99",
+    "list.focusHighlightForeground": "#${palette.snow2}",
+    "list.hoverBackground": "#${palette.night1}",
+    "list.dropBackground": "#${palette.frost1}99",
+    "list.highlightForeground": "#${palette.frost1}",
+    "list.errorForeground": "#${palette.auroraRed}",
+    "list.warningForeground": "#${palette.auroraYellow}",
+    "merge.currentHeaderBackground": "#${palette.frost2}66",
+    "merge.currentContentBackground": "#${palette.frost2}4d",
+    "merge.incomingHeaderBackground": "#${palette.frost0}66",
+    "merge.incomingContentBackground": "#${palette.frost0}4d",
+    "merge.border": "#${palette.night1}00",
+    "minimap.background": "#${palette.night0}",
+    "minimap.errorHighlight": "#${palette.auroraRed}cc",
+    "minimap.findMatchHighlight": "#${palette.frost1}",
+    "minimap.selectionHighlight": "#${palette.frost1}cc",
+    "minimap.warningHighlight": "#${palette.auroraYellow}cc",
+    "minimapGutter.addedBackground": "#${palette.auroraGreen}",
+    "minimapGutter.deletedBackground": "#${palette.auroraRed}",
+    "minimapGutter.modifiedBackground": "#${palette.auroraYellow}",
+    "minimapSlider.activeBackground": "#${palette.night2}aa",
+    "minimapSlider.background": "#${palette.night2}99",
+    "minimapSlider.hoverBackground": "#${palette.night2}aa",
+
+    /* `notification.*` keys are legacy support for VS Code versions >1.21.0 */
+    "notification.background": "#${palette.night1}",
+    "notification.buttonBackground": "#${palette.night2}",
+    "notification.buttonForeground": "#${palette.snow0}",
+    "notification.buttonHoverBackground": "#${palette.night3}",
+    "notification.errorBackground": "#${palette.auroraRed}",
+    "notification.errorForeground": "#${palette.night0}",
+    "notification.foreground": "#${palette.snow0}",
+    "notification.infoBackground": "#${palette.frost1}",
+    "notification.infoForeground": "#${palette.night0}",
+    "notification.warningBackground": "#${palette.auroraYellow}",
+    "notification.warningForeground": "#${palette.night0}",
+
+    "notificationCenter.border": "#${palette.night1}00",
+    "notificationCenterHeader.background": "#${palette.night0}",
+    "notificationCenterHeader.foreground": "#${palette.frost1}",
+    "notificationLink.foreground": "#${palette.frost1}",
+    "notifications.background": "#${palette.night1}",
+    "notifications.border": "#${palette.night0}",
+    "notifications.foreground": "#${palette.snow0}",
+    "notificationToast.border": "#${palette.night1}00",
+
+    "panel.background": "#${palette.night0}",
+    "panel.border": "#${palette.night1}",
+    "panelTitle.activeBorder": "#${palette.frost1}00",
+    "panelTitle.activeForeground": "#${palette.frost1}",
+    "panelTitle.inactiveForeground": "#${palette.snow0}",
+    "peekView.border": "#${palette.night3}",
+    "peekViewEditor.background": "#${palette.night0}",
+    "peekViewEditorGutter.background": "#${palette.night0}",
+    "peekViewEditor.matchHighlightBackground": "#${palette.frost1}4d",
+    "peekViewResult.background": "#${palette.night0}",
+    "peekViewResult.fileForeground": "#${palette.frost1}",
+    "peekViewResult.lineForeground": "#${palette.snow0}66",
+    "peekViewResult.matchHighlightBackground": "#${palette.frost1}cc",
+    "peekViewResult.selectionBackground": "#${palette.night2}",
+    "peekViewResult.selectionForeground": "#${palette.snow0}",
+    "peekViewTitle.background": "#${palette.night1}",
+    "peekViewTitleDescription.foreground": "#${palette.snow0}",
+    "peekViewTitleLabel.foreground": "#${palette.frost1}",
+    "pickerGroup.border": "#${palette.night1}",
+    "pickerGroup.foreground": "#${palette.frost1}",
+    "progressBar.background": "#${palette.frost1}",
+    "quickInputList.focusBackground": "#${palette.frost1}",
+    "quickInputList.focusForeground": "#${palette.night0}",
+    "sash.hoverBorder": "#${palette.frost1}",
+    "scrollbar.shadow": "#00000066",
+    "scrollbarSlider.activeBackground": "#${palette.night2}aa",
+    "scrollbarSlider.background": "#${palette.night2}99",
+    "scrollbarSlider.hoverBackground": "#${palette.night2}aa",
+    "selection.background": "#${palette.frost1}99",
+    "sideBar.background": "#${palette.night0}",
+    "sideBar.foreground": "#${palette.snow0}",
+    "sideBar.border": "#${palette.night1}",
+    "sideBarSectionHeader.background": "#${palette.night1}",
+    "sideBarSectionHeader.foreground": "#${palette.snow0}",
+    "sideBarTitle.foreground": "#${palette.snow0}",
+    "statusBar.background": "#${palette.night1}",
+    "statusBar.debuggingBackground": "#${palette.frost3}",
+    "statusBar.debuggingForeground": "#${palette.snow0}",
+    "statusBar.noFolderForeground": "#${palette.snow0}",
+    "statusBar.noFolderBackground": "#${palette.night1}",
+    "statusBar.foreground": "#${palette.snow0}",
+    "statusBarItem.activeBackground": "#${palette.night3}",
+    "statusBarItem.hoverBackground": "#${palette.night2}",
+    "statusBarItem.prominentBackground": "#${palette.night1}",
+    "statusBarItem.prominentHoverBackground": "#${palette.night2}",
+    "statusBarItem.errorBackground": "#${palette.night1}",
+    "statusBarItem.errorForeground": "#${palette.auroraRed}",
+    "statusBarItem.warningBackground": "#${palette.auroraYellow}",
+    "statusBarItem.warningForeground": "#${palette.night0}",
+    "statusBar.border": "#${palette.night1}00",
+    "tab.activeBackground": "#${palette.night1}",
+    "tab.activeForeground": "#${palette.snow0}",
+    "tab.border": "#${palette.night1}00",
+    "tab.activeBorder": "#${palette.frost1}00",
+    "tab.unfocusedActiveBorder": "#${palette.frost1}00",
+    "tab.inactiveBackground": "#${palette.night0}",
+    "tab.inactiveForeground": "#${palette.snow0}66",
+    "tab.unfocusedActiveForeground": "#${palette.snow0}99",
+    "tab.unfocusedInactiveForeground": "#${palette.snow0}66",
+    "tab.hoverBackground": "#${palette.night1}cc",
+    "tab.unfocusedHoverBackground": "#${palette.night1}b3",
+    "tab.hoverBorder": "#${palette.frost1}00",
+    "tab.unfocusedHoverBorder": "#${palette.frost1}00",
+    "tab.activeBorderTop": "#${palette.frost1}00",
+    "tab.unfocusedActiveBorderTop": "#${palette.frost1}00",
+    "tab.lastPinnedBorder": "#${palette.night3}",
+    "terminal.background": "#${palette.night0}",
+    "terminal.foreground": "#${palette.snow0}",
+    "terminal.ansiBlack": "#${palette.night1}",
+    "terminal.ansiRed": "#${palette.auroraRed}",
+    "terminal.ansiGreen": "#${palette.auroraGreen}",
+    "terminal.ansiYellow": "#${palette.auroraYellow}",
+    "terminal.ansiBlue": "#${palette.frost2}",
+    "terminal.ansiMagenta": "#${palette.auroraPurple}",
+    "terminal.ansiCyan": "#${palette.frost1}",
+    "terminal.ansiWhite": "#${palette.snow1}",
+    "terminal.ansiBrightBlack": "#${palette.night3}",
+    "terminal.ansiBrightRed": "#${palette.auroraRed}",
+    "terminal.ansiBrightGreen": "#${palette.auroraGreen}",
+    "terminal.ansiBrightYellow": "#${palette.auroraYellow}",
+    "terminal.ansiBrightBlue": "#${palette.frost2}",
+    "terminal.ansiBrightMagenta": "#${palette.auroraPurple}",
+    "terminal.ansiBrightCyan": "#${palette.frost0}",
+    "terminal.ansiBrightWhite": "#${palette.snow2}",
+    "terminal.tab.activeBorder": "#${palette.frost1}",
+    "textBlockQuote.background": "#${palette.night1}",
+    "textBlockQuote.border": "#${palette.frost2}",
+    "textCodeBlock.background": "#${palette.night3}",
+    "textLink.activeForeground": "#${palette.frost1}",
+    "textLink.foreground": "#${palette.frost1}",
+    "textPreformat.foreground": "#${palette.frost0}",
+    "textSeparator.foreground": "#${palette.snow2}",
+    "titleBar.activeBackground": "#${palette.night0}",
+    "titleBar.activeForeground": "#${palette.snow0}",
+    "titleBar.border": "#${palette.night0}00",
+    "titleBar.inactiveBackground": "#${palette.night0}",
+    "titleBar.inactiveForeground": "#${palette.snow0}66",
+    "tree.indentGuidesStroke": "#616e88",
+    "walkThrough.embeddedEditorBackground": "#${palette.night0}",
+    "welcomePage.buttonBackground": "#${palette.night2}",
+    "welcomePage.buttonHoverBackground": "#${palette.night3}",
+    "widget.shadow": "#00000066"
+  },
+  "tokenColors": [
+    {
+      "settings": {
+        "foreground": "#${palette.snow0}ff",
+        "background": "#${palette.night0}ff"
+      }
+    },
+    {
+      "scope": "emphasis",
+      "settings": {
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": "strong",
+      "settings": {
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Comment",
+      "scope": "comment",
+      "settings": {
+        "foreground": "#616E88"
+      }
+    },
+    {
+      "name": "Constant Character",
+      "scope": "constant.character",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "Constant Character Escape",
+      "scope": "constant.character.escape",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "Constant Language",
+      "scope": "constant.language",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Constant Numeric",
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#${palette.auroraPurple}"
+      }
+    },
+    {
+      "name": "Constant Regexp",
+      "scope": "constant.regexp",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "Entity Name Class/Type",
+      "scope": ["entity.name.class", "entity.name.type.class"],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "Entity Name Function",
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "Entity Name Tag",
+      "scope": "entity.name.tag",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Entity Other Attribute Name",
+      "scope": "entity.other.attribute-name",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "Entity Other Inherited Class",
+      "scope": "entity.other.inherited-class",
+      "settings": {
+        "fontStyle": "bold",
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "Invalid Deprecated",
+      "scope": "invalid.deprecated",
+      "settings": {
+        "foreground": "#${palette.snow0}",
+        "background": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "Invalid Illegal",
+      "scope": "invalid.illegal",
+      "settings": {
+        "foreground": "#${palette.snow0}",
+        "background": "#${palette.auroraRed}"
+      }
+    },
+    {
+      "name": "Keyword",
+      "scope": "keyword",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Keyword Operator",
+      "scope": "keyword.operator",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Keyword Other New",
+      "scope": "keyword.other.new",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Markup Bold",
+      "scope": "markup.bold",
+      "settings": {
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markup Changed",
+      "scope": "markup.changed",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "Markup Deleted",
+      "scope": "markup.deleted",
+      "settings": {
+        "foreground": "#${palette.auroraRed}"
+      }
+    },
+    {
+      "name": "Markup Inserted",
+      "scope": "markup.inserted",
+      "settings": {
+        "foreground": "#${palette.auroraGreen}"
+      }
+    },
+    {
+      "name": "Meta Preprocessor",
+      "scope": "meta.preprocessor",
+      "settings": {
+        "foreground": "#${palette.frost3}"
+      }
+    },
+    {
+      "name": "Punctuation",
+      "scope": "punctuation",
+      "settings": {
+        "foreground": "#${palette.snow2}"
+      }
+    },
+    {
+      "name": "Punctuation Definition Parameters",
+      "scope": ["punctuation.definition.method-parameters", "punctuation.definition.function-parameters", "punctuation.definition.parameters"],
+      "settings": {
+        "foreground": "#${palette.snow2}"
+      }
+    },
+    {
+      "name": "Punctuation Definition Tag",
+      "scope": "punctuation.definition.tag",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Punctuation Definition Comment",
+      "scope": ["punctuation.definition.comment", "punctuation.end.definition.comment", "punctuation.start.definition.comment"],
+      "settings": {
+        "foreground": "#616E88"
+      }
+    },
+    {
+      "name": "Punctuation Section",
+      "scope": "punctuation.section",
+      "settings": {
+        "foreground": "#${palette.snow2}"
+      }
+    },
+    {
+      "name": "Punctuation Section Embedded",
+      "scope": ["punctuation.section.embedded.begin", "punctuation.section.embedded.end"],
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Punctuation Terminator",
+      "scope": "punctuation.terminator",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Punctuation Variable",
+      "scope": "punctuation.definition.variable",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Storage",
+      "scope": "storage",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "String",
+      "scope": "string",
+      "settings": {
+        "foreground": "#${palette.auroraGreen}"
+      }
+    },
+    {
+      "name": "String Regexp",
+      "scope": "string.regexp",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "Support Class",
+      "scope": "support.class",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "Support Constant",
+      "scope": "support.constant",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Support Function",
+      "scope": "support.function",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "Support Function Construct",
+      "scope": "support.function.construct",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Support Type",
+      "scope": "support.type",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "Support Type Exception",
+      "scope": "support.type.exception",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "Token Debug",
+      "scope": "token.debug-token",
+      "settings": {
+        "foreground": "#${palette.auroraPurple}"
+      }
+    },
+    {
+      "name": "Token Error",
+      "scope": "token.error-token",
+      "settings": {
+        "foreground": "#${palette.auroraRed}"
+      }
+    },
+    {
+      "name": "Token Info",
+      "scope": "token.info-token",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "Token Warning",
+      "scope": "token.warn-token",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "Variable",
+      "scope": "variable.other",
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "Variable Language",
+      "scope": "variable.language",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "Variable Parameter",
+      "scope": "variable.parameter",
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[C/CPP] Punctuation Separator Pointer-Access",
+      "scope": "punctuation.separator.pointer-access.c",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[C/CPP] Meta Preprocessor Include",
+      "scope": ["source.c meta.preprocessor.include", "source.c string.quoted.other.lt-gt.include"],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[C/CPP] Conditional Directive",
+      "scope": [
+        "source.cpp keyword.control.directive.conditional",
+        "source.cpp punctuation.definition.directive",
+        "source.c keyword.control.directive.conditional",
+        "source.c punctuation.definition.directive"
+      ],
+      "settings": {
+        "foreground": "#${palette.frost3}",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[CSS] Constant Other Color RGB Value",
+      "scope": "source.css constant.other.color.rgb-value",
+      "settings": {
+        "foreground": "#${palette.auroraPurple}"
+      }
+    },
+    {
+      "name": "[CSS](Function) Meta Property-Value",
+      "scope": "source.css meta.property-value",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[CSS] Media Queries",
+      "scope": ["source.css keyword.control.at-rule.media", "source.css keyword.control.at-rule.media punctuation.definition.keyword"],
+      "settings": {
+        "foreground": "#${palette.auroraOrange}"
+      }
+    },
+    {
+      "name": "[CSS] Punctuation Definition Keyword",
+      "scope": "source.css punctuation.definition.keyword",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[CSS] Support Type Property Name",
+      "scope": "source.css support.type.property-name",
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[diff] Meta Range Context",
+      "scope": "source.diff meta.diff.range.context",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[diff] Meta Header From-File",
+      "scope": "source.diff meta.diff.header.from-file",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[diff] Punctuation Definition From-File",
+      "scope": "source.diff punctuation.definition.from-file",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[diff] Punctuation Definition Range",
+      "scope": "source.diff punctuation.definition.range",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[diff] Punctuation Definition Separator",
+      "scope": "source.diff punctuation.definition.separator",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Elixir](JakeBecker.elixir-ls) module names",
+      "scope": "entity.name.type.module.elixir",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Elixir](JakeBecker.elixir-ls) module attributes",
+      "scope": "variable.other.readwrite.module.elixir",
+      "settings": {
+        "foreground": "#${palette.snow0}",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[Elixir](JakeBecker.elixir-ls) atoms",
+      "scope": "constant.other.symbol.elixir",
+      "settings": {
+        "foreground": "#${palette.snow0}",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[Elixir](JakeBecker.elixir-ls) modules",
+      "scope": "variable.other.constant.elixir",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Go] String Format Placeholder",
+      "scope": "source.go constant.other.placeholder.go",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Comment Block Documentation HTML Entities",
+      "scope": "source.java comment.block.documentation.javadoc punctuation.definition.entity.html",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Constant Other",
+      "scope": "source.java constant.other",
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Keyword Other Documentation",
+      "scope": "source.java keyword.other.documentation",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Keyword Other Documentation Author",
+      "scope": "source.java keyword.other.documentation.author.javadoc",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Keyword Other Documentation Directive/Custom",
+      "scope": ["source.java keyword.other.documentation.directive", "source.java keyword.other.documentation.custom"],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Keyword Other Documentation See",
+      "scope": "source.java keyword.other.documentation.see.javadoc",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java] Meta Method-Call",
+      "scope": "source.java meta.method-call meta.method",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Meta Tag Template Link",
+      "scope": ["source.java meta.tag.template.link.javadoc", "source.java string.other.link.title.javadoc"],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Meta Tag Template Value",
+      "scope": "source.java meta.tag.template.value.javadoc",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Punctuation Definition Keyword",
+      "scope": "source.java punctuation.definition.keyword.javadoc",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java](JavaDoc) Punctuation Definition Tag",
+      "scope": ["source.java punctuation.definition.tag.begin.javadoc", "source.java punctuation.definition.tag.end.javadoc"],
+      "settings": {
+        "foreground": "#616E88"
+      }
+    },
+    {
+      "name": "[Java] Storage Modifier Import",
+      "scope": "source.java storage.modifier.import",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java] Storage Modifier Package",
+      "scope": "source.java storage.modifier.package",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java] Storage Type",
+      "scope": "source.java storage.type",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java] Storage Type Annotation",
+      "scope": "source.java storage.type.annotation",
+      "settings": {
+        "foreground": "#${palette.auroraOrange}"
+      }
+    },
+    {
+      "name": "[Java] Storage Type Generic",
+      "scope": "source.java storage.type.generic",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Java] Storage Type Primitive",
+      "scope": "source.java storage.type.primitive",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[JavaScript] Decorator",
+      "scope": ["source.js punctuation.decorator", "source.js meta.decorator variable.other.readwrite", "source.js meta.decorator entity.name.function"],
+      "settings": {
+        "foreground": "#${palette.auroraOrange}"
+      }
+    },
+    {
+      "name": "[JavaScript] Meta Object-Literal Key",
+      "scope": "source.js meta.object-literal.key",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[JavaScript](JSDoc) Storage Type Class",
+      "scope": "source.js storage.type.class.jsdoc",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[JavaScript] String Template Literals Punctuation",
+      "scope": [
+        "source.js string.quoted.template punctuation.quasi.element.begin",
+        "source.js string.quoted.template punctuation.quasi.element.end",
+        "source.js string.template punctuation.definition.template-expression"
+      ],
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[JavaScript] Interpolated String Template Punctuation Functions",
+      "scope": "source.js string.quoted.template meta.method-call.with-arguments",
+      "settings": {
+        "foreground": "#${palette.snow2}"
+      }
+    },
+    {
+      "name": "[JavaScript] String Template Literal Variable",
+      "scope": [
+        "source.js string.template meta.template.expression support.variable.property",
+        "source.js string.template meta.template.expression variable.other.object"
+      ],
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[JavaScript] Support Type Primitive",
+      "scope": "source.js support.type.primitive",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[JavaScript] Variable Other Object",
+      "scope": "source.js variable.other.object",
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[JavaScript] Variable Other Read-Write Alias",
+      "scope": "source.js variable.other.readwrite.alias",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[JavaScript] Parentheses in Template Strings",
+      "scope": [
+        "source.js meta.embedded.line meta.brace.square",
+        "source.js meta.embedded.line meta.brace.round",
+        /* Required for extension `mgmcdermott.vscode-language-babel`. */
+        "source.js string.quoted.template meta.brace.square",
+        "source.js string.quoted.template meta.brace.round"
+      ],
+      "settings": {
+        "foreground": "#${palette.snow2}"
+      }
+    },
+    {
+      "name": "[HTML] Constant Character Entity",
+      "scope": "text.html.basic constant.character.entity.html",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "[HTML] Constant Other Inline-Data",
+      "scope": "text.html.basic constant.other.inline-data",
+      "settings": {
+        "foreground": "#${palette.auroraOrange}",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "[HTML] Meta Tag SGML Doctype",
+      "scope": "text.html.basic meta.tag.sgml.doctype",
+      "settings": {
+        "foreground": "#${palette.frost3}"
+      }
+    },
+    {
+      "name": "[HTML] Punctuation Definition Entity",
+      "scope": "text.html.basic punctuation.definition.entity",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[INI] Entity Name Section Group-Title",
+      "scope": "source.properties entity.name.section.group-title.ini",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[INI] Punctuation Separator Key-Value",
+      "scope": "source.properties punctuation.separator.key-value.ini",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Fenced Code Block",
+      "scope": ["text.html.markdown markup.fenced_code.block", "text.html.markdown markup.fenced_code.block punctuation.definition"],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Heading",
+      "scope": "markup.heading",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Inline",
+      "scope": ["text.html.markdown markup.inline.raw", "text.html.markdown markup.inline.raw punctuation.definition.raw"],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Italic",
+      "scope": "text.html.markdown markup.italic",
+      "settings": {
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Link",
+      "scope": "text.html.markdown markup.underline.link",
+      "settings": {
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "[Markdown] Markup List Numbered/Unnumbered",
+      "scope": "text.html.markdown beginning.punctuation.definition.list",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Quote Punctuation Definition",
+      "scope": "text.html.markdown beginning.punctuation.definition.quote",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Quote Punctuation Definition",
+      "scope": "text.html.markdown markup.quote",
+      "settings": {
+        "foreground": "#616E88"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Math Constant",
+      "scope": "text.html.markdown constant.character.math.tex",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Math Definition Marker",
+      "scope": ["text.html.markdown punctuation.definition.math.begin", "text.html.markdown punctuation.definition.math.end"],
+      "settings": {
+        "foreground": "#${palette.frost3}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Math Function Definition Marker",
+      "scope": "text.html.markdown punctuation.definition.function.math.tex",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Markdown] Markup Math Operator",
+      "scope": "text.html.markdown punctuation.math.operator.latex",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Markdown] Punctuation Definition Heading",
+      "scope": "text.html.markdown punctuation.definition.heading",
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Markdown] Punctuation Definition Constant/String",
+      "scope": ["text.html.markdown punctuation.definition.constant", "text.html.markdown punctuation.definition.string"],
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Markdown] String Other Link Description/Title",
+      "scope": [
+        "text.html.markdown constant.other.reference.link",
+        "text.html.markdown string.other.link.description",
+        "text.html.markdown string.other.link.title"
+      ],
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Perl] Perl Sigils",
+      "scope": "source.perl punctuation.definition.variable",
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[PHP] Meta Function-Call Object",
+      "scope": ["source.php meta.function-call", "source.php meta.function-call.object"],
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Python] Decorator",
+      "scope": ["source.python entity.name.function.decorator", "source.python meta.function.decorator support.type"],
+      "settings": {
+        "foreground": "#${palette.auroraOrange}"
+      }
+    },
+    {
+      "name": "[Python] Function Call",
+      "scope": "source.python meta.function-call.generic",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Python] Support Type",
+      "scope": "source.python support.type",
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Python] Function Parameter",
+      "scope": ["source.python variable.parameter.function.language"],
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[Python] Function Parameter Special",
+      "scope": ["source.python meta.function.parameters variable.parameter.function.language.special.self"],
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[Rust] Entity types",
+      "scope": "source.rust entity.name.type",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[Rust] Macro",
+      "scope": "source.rust meta.macro entity.name.function",
+      "settings": {
+        "fontStyle": "bold",
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[Rust] Attributes",
+      "scope": ["source.rust meta.attribute", "source.rust meta.attribute punctuation", "source.rust meta.attribute keyword.operator"],
+      "settings": {
+        "foreground": "#${palette.frost3}"
+      }
+    },
+    {
+      "name": "[Rust] Traits",
+      "scope": "source.rust entity.name.type.trait",
+      "settings": {
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "[Rust] Interpolation Bracket Curly",
+      "scope": "source.rust punctuation.definition.interpolation",
+      "settings": {
+        "foreground": "#${palette.auroraYellow}"
+      }
+    },
+    {
+      "name": "[SCSS] Punctuation Definition Interpolation Bracket Curly",
+      "scope": [
+        "source.css.scss punctuation.definition.interpolation.begin.bracket.curly",
+        "source.css.scss punctuation.definition.interpolation.end.bracket.curly"
+      ],
+      "settings": {
+        "foreground": "#${palette.frost2}"
+      }
+    },
+    {
+      "name": "[SCSS] Variable Interpolation",
+      "scope": "source.css.scss variable.interpolation",
+      "settings": {
+        "foreground": "#${palette.snow0}",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "[TypeScript] Decorators",
+      "scope": [
+        "source.ts punctuation.decorator",
+        "source.ts meta.decorator variable.other.readwrite",
+        "source.ts meta.decorator entity.name.function",
+        "source.tsx punctuation.decorator",
+        "source.tsx meta.decorator variable.other.readwrite",
+        "source.tsx meta.decorator entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#${palette.auroraOrange}"
+      }
+    },
+    {
+      "name": "[TypeScript] Object-literal keys",
+      "scope": ["source.ts meta.object-literal.key", "source.tsx meta.object-literal.key"],
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[TypeScript] Object-literal functions",
+      "scope": ["source.ts meta.object-literal.key entity.name.function", "source.tsx meta.object-literal.key entity.name.function"],
+      "settings": {
+        "foreground": "#${palette.frost1}"
+      }
+    },
+    {
+      "name": "[TypeScript] Type/Class",
+      "scope": [
+        "source.ts support.class",
+        "source.ts support.type",
+        "source.ts entity.name.type",
+        "source.ts entity.name.class",
+        "source.tsx support.class",
+        "source.tsx support.type",
+        "source.tsx entity.name.type",
+        "source.tsx entity.name.class"
+      ],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[TypeScript] Static Class Support",
+      "scope": [
+        "source.ts support.constant.math",
+        "source.ts support.constant.dom",
+        "source.ts support.constant.json",
+        "source.tsx support.constant.math",
+        "source.tsx support.constant.dom",
+        "source.tsx support.constant.json"
+      ],
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[TypeScript] Variables",
+      "scope": ["source.ts support.variable", "source.tsx support.variable"],
+      "settings": {
+        "foreground": "#${palette.snow0}"
+      }
+    },
+    {
+      "name": "[TypeScript] Parentheses in Template Strings",
+      "scope": [
+        "source.ts meta.embedded.line meta.brace.square",
+        "source.ts meta.embedded.line meta.brace.round",
+        "source.tsx meta.embedded.line meta.brace.square",
+        "source.tsx meta.embedded.line meta.brace.round"
+      ],
+      "settings": {
+        "foreground": "#${palette.snow2}"
+      }
+    },
+    {
+      "name": "[XML] Entity Name Tag Namespace",
+      "scope": "text.xml entity.name.tag.namespace",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    },
+    {
+      "name": "[XML] Keyword Other Doctype",
+      "scope": "text.xml keyword.other.doctype",
+      "settings": {
+        "foreground": "#${palette.frost3}"
+      }
+    },
+    {
+      "name": "[XML] Meta Tag Preprocessor",
+      "scope": "text.xml meta.tag.preprocessor entity.name.tag",
+      "settings": {
+        "foreground": "#${palette.frost3}"
+      }
+    },
+    {
+      "name": "[XML] Entity Name Tag Namespace",
+      "scope": ["text.xml string.unquoted.cdata", "text.xml string.unquoted.cdata punctuation.definition.string"],
+      "settings": {
+        "foreground": "#${palette.auroraOrange}",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "[YAML] Entity Name Tag",
+      "scope": "source.yaml entity.name.tag",
+      "settings": {
+        "foreground": "#${palette.frost0}"
+      }
+    }
+  ]
+}

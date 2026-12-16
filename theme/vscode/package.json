@@ -1,0 +1,44 @@
+{
+	"name": "custom-theme",
+	"displayName": "Custom Theme",
+	"description": "A dynamically managed theme",
+	"version": "0.0.1",
+	"publisher": "jtdubs",
+	"author": {
+		"name": "Justin Dubs",
+		"email": "jtdubs@gmail.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/jtdubs/custom-theme"
+	},
+	"engines": {
+		"vscode": "^1.12.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"keywords": [],
+	"badges": [],
+	"contributes": {
+		"themes": [
+			{
+				"label": "Custom Theme",
+				"uiTheme": "vs-dark",
+				"path": "./themes/color-theme.json"
+			}
+		]
+	},
+	"scripts": {
+		"build": "run-s clean package",
+		"install": "run-s build install-extension",
+		"install-extension": "code --install-extension custom-theme-0.0.1.vsix",
+		"clean": "del *.vsix",
+		"package": "vsce package"
+	},
+	"devDependencies": {
+		"del-cli": "5.0.0",
+		"npm-run-all": "4.1.5",
+		"vsce": "2.15.0"
+	}
+}
