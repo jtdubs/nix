@@ -12,13 +12,17 @@
     wrapperFeatures.gtk = true;
   };
 
+  # Register Wayland sessions for greetd/tuigreet (sway, and later leaf)
+  services.displayManager.sessionPackages = [ pkgs.sway ];
+  environment.pathsToLink = [ "/share/wayland-sessions" ];
+
   # Lightweight Wayland greeter (greetd + tuigreet)
-  # Automatically discovers Wayland sessions (sway, and later leaf)
+  # Automatically discovers Wayland sessions (sway, and later leaf), defaulting to sway
   services.greetd = {
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions /run/current-system/sw/share/wayland-sessions";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions /run/current-system/sw/share/wayland-sessions --cmd sway";
         user = "greeter";
       };
     };
