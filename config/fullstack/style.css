@@ -1,0 +1,139 @@
+/* Custom theme derived from theme/palette.json */
+
+@define-color night0 #${palette.night0};
+@define-color night1 #${palette.night1};
+@define-color night2 #${palette.night2};
+@define-color night3 #${palette.night3};
+@define-color snow0 #${palette.snow0};
+@define-color snow1 #${palette.snow1};
+@define-color snow2 #${palette.snow2};
+@define-color frost0 #${palette.frost0};
+@define-color frost1 #${palette.frost1};
+@define-color frost2 #${palette.frost2};
+@define-color frost3 #${palette.frost3};
+@define-color aurora_red #${palette.auroraRed};
+@define-color aurora_orange #${palette.auroraOrange};
+@define-color aurora_yellow #${palette.auroraYellow};
+@define-color aurora_green #${palette.auroraGreen};
+@define-color aurora_purple #${palette.auroraPurple};
+
+@define-color window_bg_color @night0;
+@define-color window_fg_color @snow2;
+@define-color view_bg_color @night1;
+@define-color view_fg_color @snow2;
+@define-color accent_bg_color @frost1;
+@define-color accent_color @frost1;
+@define-color error_color @aurora_red;
+
+window {
+    background-color: @night0;
+    color: @snow2;
+}
+
+.stack-row {
+    border-bottom: 1px solid alpha(@night3, 0.7);
+}
+
+.stack-row:hover {
+    background-color: alpha(@night2, 0.75);
+}
+
+.tos-row {
+    background-color: alpha(@night2, 0.95);
+    border-left: 2px solid @frost1;
+}
+
+.stack-index {
+    color: @snow0;
+    border-right: 1px solid @night3;
+}
+
+.stack-number {
+    color: @snow2;
+}
+
+.stack-unit {
+    color: @frost0;
+    opacity: 0.9;
+}
+
+.stack-pure-unit {
+    color: @frost2;
+    opacity: 0.95;
+}
+
+.stack-ident {
+    color: @aurora_purple;
+}
+
+.error-bar {
+    color: @aurora_red;
+    background-color: alpha(@aurora_red, 0.14);
+}
+
+.input-box {
+    background-color: @night1;
+    border-top: 1px solid @night3;
+}
+
+entry.command-entry {
+    background-color: @night0;
+    color: @snow2;
+    border: 1px solid @night3;
+    caret-color: @frost1;
+}
+
+entry.command-entry:focus-within {
+    border-color: @frost3;
+}
+
+.status-pill {
+    background-color: alpha(@frost3, 0.28);
+    color: @frost1;
+}
+
+/* Quick-reference overlay */
+.help-backdrop {
+    background-color: alpha(#000000, 0.55);
+}
+
+.help-card {
+    background-color: @night1;
+    color: @snow2;
+    border: 1px solid @night3;
+}
+
+.help-search {
+    background-color: @night0;
+    color: @snow2;
+    border: 1px solid @night3;
+}
+
+.help-row {
+    border-bottom: 1px solid alpha(@night3, 0.6);
+}
+
+.help-row:hover {
+    background-color: @night2;
+}
+
+.help-item-name {
+    color: @frost1;
+}
+
+.help-item-aliases {
+    color: @snow0;
+}
+
+.help-item-sig {
+    color: @aurora_yellow;
+}
+
+.help-item-cat {
+    background-color: alpha(@frost3, 0.25);
+    color: @frost2;
+}
+
+.help-item-desc {
+    color: @snow1;
+}

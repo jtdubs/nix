@@ -15,9 +15,14 @@ in
     ./vscode.nix
   ];
 
-  # Declarative Antigravity (Hub) settings (themed from theme/palette.json)
+  # Declarative Antigravity (Hub) & fullstack settings (themed from theme/palette.json)
   home.file.".gemini/config/config.json".text =
     theme.render ../../config/gemini/config/config.json;
+
+  xdg.configFile = {
+    "fullstack/config.kdl".source = ../../config/fullstack/config.kdl;
+    "fullstack/style.css".text = theme.render ../../config/fullstack/style.css;
+  };
 
   home.packages =
     (with pkgs; [

@@ -1,0 +1,29 @@
+// fullstack configuration
+// Custom colors are layered via ~/.config/fullstack/style.css
+
+theme "dark"
+
+font {
+    family "monospace"
+    size 12
+}
+
+window {
+    decorations true
+    width 420
+    height 380
+    min-width 280
+    min-height 200
+}
+
+defaults {
+    angle "rad"          // "rad" or "deg"
+    format "norm"        // "norm", "sci", "eng", or `format "fix" precision=2`
+    base "dec"           // "dec", "hex", "bin", "oct"
+    thousands-sep false
+}
+
+session {
+    persist true
+    max-history 500
+}

@@ -5,14 +5,7 @@
 }:
 let
   leafPkg = inputs.leaf.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-    buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.unstable.libgbm ];
     cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [ "--ignore-rust-version" ];
-    postFixup = (old.postFixup or "") + ''
-      patchelf --add-rpath "${pkgs.lib.makeLibraryPath [ pkgs.unstable.libgbm ]}" "$out/bin/leaf"
-    '';
-    passthru = (old.passthru or { }) // {
-      providedSessions = [ "leaf" ];
-    };
   });
 in
 {

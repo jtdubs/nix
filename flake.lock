@@ -106,11 +106,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797431540,
-        "narHash": "sha256-NyvExIKt/IhXaMdHVT2kiD7V4pVYU9oomtwKMWfXcCA=",
+        "lastModified": 1797465124,
+        "narHash": "sha256-HlXLHVho1Z/dgtNHjELHJ/hj66OAfqEO13Fb21zUVP4=",
         "owner": "jtdubs",
         "repo": "leaf",
-        "rev": "1a19d12c3e00f5169fdbb35df899523d70df9f07",
+        "rev": "6d050ff4b349ced8541201360a4f113954c3daac",
         "type": "github"
       },
       "original": {
