@@ -1,53 +1,97 @@
 {
-  description = "nix-configurations";
+  description = "jtdubs multi-host NixOS & Home Manager configuration";
 
   inputs = {
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-24.11";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:nixos/nixos-hardware/master";
-    nix-vscode-extensions = {
-      url = "github:nix-community/nix-vscode-extensions";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
     home-manager = {
-      url = "github:nix-community/home-manager/release-24.11";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
+
     disko = {
       url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-colors.url = "github:misterio77/nix-colors";
   };
 
-  outputs = inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      home-manager,
+      disko,
+      ...
+    }@inputs:
     let
-      system = "x86_64-linux";
-      config = {
-        allowUnfree = true;
-        allowUnfreePredicate = _: true;
+      theme = import ./theme/lib.nix;
+
+      unstableOverlay = final: _prev: {
+        unstable = import nixpkgs-unstable {
+          system = final.stdenv.hostPlatform.system;
+          config.allowUnfree = true;
+        };
       };
-      stable = import inputs.nixpkgs-stable { inherit system config; };
-      unstable = import inputs.nixpkgs-unstable { inherit system config; };
-      vscode-extensions = inputs.nix-vscode-extensions.extensions.${system};
-      nixos-hardware = inputs.nixos-hardware;
-      disko = inputs.disko;
-      nix-colors = inputs.nix-colors;
+
+      mkHost =
+        {
+          hostName,
+          system ? "x86_64-linux",
+          username ? "jtdubs",
+          extraModules ? [ ],
+          extraHomeModules ? [ ],
+        }:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit
+              inputs
+              theme
+              hostName
+              username
+              ;
+          };
+          modules = [
+            {
+              nixpkgs.overlays = [ unstableOverlay ];
+              nixpkgs.config.allowUnfree = true;
+            }
+            disko.nixosModules.disko
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "hm-backup";
+                extraSpecialArgs = {
+                  inherit
+                    inputs
+                    theme
+                    hostName
+                    username
+                    ;
+                };
+                users.${username} = {
+                  imports = [
+                    ./modules/home/core.nix
+                    ./modules/home/desktop.nix
+                    ./modules/home/apps.nix
+                  ] ++ extraHomeModules;
+                };
+              };
+            }
+            ./hosts/${hostName}
+          ] ++ extraModules;
+        };
     in
     {
       nixosConfigurations = {
-        pebble = inputs.nixpkgs-stable.lib.nixosSystem {
-          pkgs = stable;
-          specialArgs = { inherit disko nixos-hardware stable unstable; };
-          inherit system;
-          modules = [ ./hosts/pebble ];
-        };
-      };
-      homeConfigurations = {
-        "jtdubs@pebble" = inputs.home-manager.lib.homeManagerConfiguration {
-          pkgs = stable;
-          extraSpecialArgs = { inherit stable unstable vscode-extensions nix-colors; };
-          modules = [ ./users/jtdubs ];
+        pebble = mkHost {
+          hostName = "pebble";
+          extraHomeModules = [ ./hosts/pebble/home.nix ];
         };
       };
     };

@@ -1,0 +1,138 @@
+{
+  pkgs,
+  theme,
+  username,
+  ...
+}:
+{
+  home = {
+    inherit username;
+    homeDirectory = "/home/${username}";
+    stateVersion = "26.11";
+    sessionPath = [
+      "$HOME/.local/bin"
+      "$HOME/bin"
+    ];
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
+  };
+
+  programs.home-manager.enable = true;
+
+  # Zsh
+  programs.zsh = {
+    enable = true;
+    autosuggestion.enable = true;
+    enableCompletion = true;
+    syntaxHighlighting.enable = true;
+    history = {
+      save = 10000;
+      size = 10000;
+      path = "$HOME/.history";
+    };
+    shellAliases = {
+      x = "exit";
+      vi = "nvim";
+      t = "tmux new-session -A -s";
+      df = "duf";
+      ps = "procs";
+    };
+    initContent = ''
+      bindkey "^[[A" up-line-or-search
+      bindkey "^[[B" down-line-or-search
+    '';
+  };
+
+  # Prompt & navigation
+  programs.starship.enable = true;
+  xdg.configFile."starship.toml".text = theme.render ../../config/starship.toml;
+
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
+    options = [ "--cmd" "cd" ];
+  };
+
+  programs.eza = {
+    enable = true;
+    enableZshIntegration = true;
+    extraOptions = [
+      "--header"
+      "--octal-permissions"
+      "--group-directories-first"
+    ];
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    tmux.enableShellIntegration = true;
+  };
+
+  # Per-project Nix dev environments
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
+
+  # Git
+  programs.git = {
+    enable = true;
+    settings = {
+      user = {
+        name = "Justin Dubs";
+        email = "jtdubs@gmail.com";
+      };
+      init.defaultBranch = "main";
+      http.cookiefile = "~/.gitcookies";
+      credential."https://github.com".helper = [
+        ""
+        "!${pkgs.gh}/bin/gh auth git-credential"
+      ];
+      credential."https://gist.github.com".helper = [
+        ""
+        "!${pkgs.gh}/bin/gh auth git-credential"
+      ];
+    };
+  };
+
+  # Neovim (from unstable for latest plugins/LSPs)
+  programs.neovim = {
+    enable = true;
+    package = pkgs.unstable.neovim-unwrapped;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+  };
+  xdg.configFile = {
+    "nvim/init.lua".text = theme.render ../../config/nvim/init.lua;
+    "nvim/vimrc.vim".text = theme.render ../../config/nvim/vimrc.vim;
+    "nvim/lua/theme.lua".text = theme.render ../../config/nvim/lua/theme.lua;
+    "nvim/colors/nord.vim".text = theme.render ../../config/nvim/colors/nord.vim;
+    "nvim/lazy-lock.json".source = ../../config/nvim/lazy-lock.json;
+
+    # Tmux
+    "tmux/tmux.conf".text = theme.render ../../config/tmux/tmux.conf;
+
+    # btop
+    "btop/btop.conf".text = theme.render ../../config/btop/btop.conf;
+    "btop/themes/nord.theme".text = theme.render ../../config/btop/themes/nord.theme;
+  };
+
+  home.packages = with pkgs; [
+    btop
+    duf
+    fd
+    jq
+    nixfmt
+    p7zip
+    pass
+    procs
+    ripgrep
+    tmux
+    units
+    xxd
+  ];
+}
