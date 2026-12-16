@@ -13,6 +13,7 @@
       vlc
     ])
     ++ (with pkgs.unstable; [
+      antigravity-hub
       blender
       inkscape
       vscode
