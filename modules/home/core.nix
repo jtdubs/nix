@@ -98,10 +98,9 @@
     };
   };
 
-  # Neovim (from unstable for latest plugins/LSPs)
+  # Neovim
   programs.neovim = {
     enable = true;
-    package = pkgs.unstable.neovim-unwrapped;
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;

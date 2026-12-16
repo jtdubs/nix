@@ -27,6 +27,6 @@ sudo nix \
   "./hosts/$HOST/disks.nix"
 
 echo "==> Installing NixOS for $HOST..."
-sudo nixos-install --flake ".#$HOST"
+sudo nixos-install --no-root-passwd --flake ".#$HOST"
 
 echo "==> Done! Reboot when ready (default user password is your username — change it with 'passwd')."
