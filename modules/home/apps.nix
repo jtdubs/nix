@@ -1,4 +1,15 @@
-{ pkgs, theme, ... }:
+{
+  inputs,
+  pkgs,
+  theme,
+  ...
+}:
+let
+  fullstackPkg = inputs.fullstack.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [ "--ignore-rust-version" ];
+    cargoTestFlags = (old.cargoTestFlags or [ ]) ++ [ "--ignore-rust-version" ];
+  });
+in
 {
   imports = [
     ./vscode.nix
@@ -26,5 +37,8 @@
       antigravity-hub
       blender
       inkscape
-    ]);
+    ])
+    ++ [
+      fullstackPkg
+    ];
 }

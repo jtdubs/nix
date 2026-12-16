@@ -1,4 +1,20 @@
-{ pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  ...
+}:
+let
+  leafPkg = inputs.leaf.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.unstable.libgbm ];
+    cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [ "--ignore-rust-version" ];
+    postFixup = (old.postFixup or "") + ''
+      patchelf --add-rpath "${pkgs.lib.makeLibraryPath [ pkgs.unstable.libgbm ]}" "$out/bin/leaf"
+    '';
+    passthru = (old.passthru or { }) // {
+      providedSessions = [ "leaf" ];
+    };
+  });
+in
 {
   # Graphics & firmware
   hardware = {
@@ -12,9 +28,13 @@
     wrapperFeatures.gtk = true;
   };
 
-  # Register Wayland sessions for greetd/tuigreet (sway, and later leaf)
-  services.displayManager.sessionPackages = [ pkgs.sway ];
+  # Register Wayland sessions for greetd/tuigreet (sway and leaf)
+  services.displayManager.sessionPackages = [
+    pkgs.sway
+    leafPkg
+  ];
   environment.pathsToLink = [ "/share/wayland-sessions" ];
+  systemd.packages = [ leafPkg ];
 
   # Lightweight Wayland greeter (greetd + tuigreet)
   # Automatically discovers Wayland sessions (sway, and later leaf), defaulting to sway
@@ -74,6 +94,7 @@
 
   environment.systemPackages = with pkgs; [
     foot # fallback terminal
+    leafPkg
     polkit_gnome
     xdg-utils
     wl-clipboard

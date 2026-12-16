@@ -20,6 +20,16 @@
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    leaf = {
+      url = "github:jtdubs/leaf";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    fullstack = {
+      url = "github:jtdubs/fullstack";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =

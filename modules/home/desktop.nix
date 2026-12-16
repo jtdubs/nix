@@ -30,6 +30,7 @@
   # Themed Wayland / Sway desktop configs (rendered from theme/palette.json)
   xdg.configFile = {
     "alacritty/alacritty.toml".text = theme.render ../../config/alacritty/alacritty.toml;
+    "leaf/config.kdl".text = theme.render ../../config/leaf/config.kdl;
     "mako/config".text = theme.render ../../config/mako/config;
     "sway/config".text = theme.render ../../config/sway/config;
     "swaylock/config".text = theme.render ../../config/swaylock/config;
