@@ -10,6 +10,7 @@
 
   home.packages =
     (with pkgs; [
+      calibre
       gimp
       (google-chrome.override {
         commandLineArgs = [
@@ -17,6 +18,7 @@
           "--ozone-platform=wayland"
         ];
       })
+      mpv
       remmina
       vlc
     ])

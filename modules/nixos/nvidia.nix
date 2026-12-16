@@ -10,4 +10,7 @@
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
+
+  # GPU passthrough for Podman/Docker containers
+  hardware.nvidia-container-toolkit.enable = true;
 }

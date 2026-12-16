@@ -94,6 +94,6 @@
         "interval": 2,
         "signal": 8,
         "on-click": "$HOME/.config/waybar/scripts/mullvad.sh toggle",
-        "on-click-right": "\"/opt/Mullvad VPN/mullvad-vpn\""
+        "on-click-right": "mullvad-vpn"
     }
 }

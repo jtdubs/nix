@@ -98,6 +98,18 @@
     };
   };
 
+  # Jujutsu (jj)
+  programs.jujutsu = {
+    enable = true;
+    settings = {
+      user = {
+        name = "Justin Dubs";
+        email = "jtdubs@gmail.com";
+      };
+      ui.merge-editor = "meld";
+    };
+  };
+
   # Neovim
   programs.neovim = {
     enable = true;
@@ -121,14 +133,17 @@
   };
 
   home.packages = with pkgs; [
+    ansible
     btop
     duf
     fd
     jq
+    meld
     nixfmt
     p7zip
     pass
     procs
+    rclone
     ripgrep
     tmux
     units

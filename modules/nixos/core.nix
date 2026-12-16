@@ -40,6 +40,7 @@
   # Networking
   networking = {
     inherit hostName;
+    nftables.enable = true;
     networkmanager = {
       enable = true;
       wifi.backend = "iwd";
@@ -49,6 +50,18 @@
       settings.Settings.AutoConnect = true;
     };
   };
+
+  # Mullvad VPN
+  services.mullvad-vpn = {
+    enable = true;
+    package = pkgs.mullvad-vpn;
+  };
+
+  # Compressed in-RAM swap
+  zramSwap.enable = true;
+
+  # Incus system containers & VMs
+  virtualisation.incus.enable = true;
 
   # Locale & timezone
   time.timeZone = "America/New_York";
@@ -120,6 +133,7 @@
       "audio"
       "video"
       "podman"
+      "incus-admin"
     ];
     shell = pkgs.zsh;
     initialPassword = username;
