@@ -1,9 +1,15 @@
 {
+  lib,
   pkgs,
   theme,
   ...
 }:
 {
+  # Nix store files have epoch-0 timestamps, so tofi-drun's cache doesn't notice new apps
+  home.activation.clearTofiCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    rm -f "$HOME/.cache/tofi-drun"
+  '';
+
   home.sessionVariables = {
     BROWSER = "google-chrome-stable";
     NIXOS_OZONE_WL = "1";
