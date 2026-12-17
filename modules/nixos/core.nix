@@ -138,7 +138,7 @@
     shell = pkgs.zsh;
     initialPassword = username;
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII6D5Tfr+zhh5boEyFE05BTY7fgVV0/Qcd8j+GbIiHi7 jtdubs@beefcake"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOqUDGX4cXBDMZLeZliU3XmUKqNwupeGvyOiDmrIaXc7 jtdubs@boulder"
     ];
   };
 }
