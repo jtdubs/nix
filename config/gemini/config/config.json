@@ -7,6 +7,9 @@
     },
     "globalPermissionGrants": {
       "allow": [
+        "command(diff)",
+        "command(direnv)",
+        "command(echo)",
         "command(file)",
         "command(git add)",
         "command(git diff)",
@@ -14,14 +17,20 @@
         "command(git status)",
         "command(grep)",
         "command(head)",
+        "command(jj status)",
         "command(ls)",
-        "unsandboxed(diff)",
-        "unsandboxed(echo)",
-        "unsandboxed(file)",
-        "unsandboxed(grep)",
-        "unsandboxed(ls)",
-        "unsandboxed(sqlite3)",
-        "unsandboxed(which)"
+        "command(sqlite3)",
+        "command(tail)",
+        "command(uname)",
+        "command(which)",
+        "read_file(/etc/profiles)",
+        "read_file(/home/jtdubs/.config/direnv)",
+        "read_file(/home/jtdubs/.local/share/direnv)",
+        "read_file(/nix)",
+        "read_file(/run/current-system)",
+        "read_file(/run/opengl-driver)",
+        "write_file(/home/jtdubs/.gemini/config/AGENTS.md)",
+        "write_file(/home/jtdubs/dev)"
       ]
     },
     "themeMode": "THEME_MODE_DARK"

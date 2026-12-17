@@ -30,7 +30,15 @@ in
     fi
     tmp="$(mktemp "$cfg.tmp.XXXXXX")"
     if [ -f "$cfg" ]; then
-      ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$cfg" ${geminiConfigTemplate} > "$tmp"
+      ${pkgs.jq}/bin/jq -s '
+        .[0] as $cur | .[1] as $tpl |
+        ($cur * $tpl)
+        | .userSettings.globalPermissionGrants.allow = (
+            (($cur.userSettings.globalPermissionGrants.allow // [])
+             + ($tpl.userSettings.globalPermissionGrants.allow // []))
+            | unique
+          )
+      ' "$cfg" ${geminiConfigTemplate} > "$tmp"
     else
       cp ${geminiConfigTemplate} "$tmp"
     fi
