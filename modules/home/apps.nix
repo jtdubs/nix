@@ -45,6 +45,7 @@ in
 
   home.packages =
     (with pkgs; [
+      bitwarden-desktop
       calibre
       gimp
       (google-chrome.override {
