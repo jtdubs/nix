@@ -1,9 +1,13 @@
 {
+  config,
   pkgs,
   theme,
   username,
   ...
 }:
+let
+  ezaParams = "--header --octal-permissions --group-directories-first";
+in
 {
   home = {
     inherit username;
@@ -23,13 +27,16 @@
   # Zsh
   programs.zsh = {
     enable = true;
+    dotDir = "${config.xdg.configHome}/zsh";
+    defaultKeymap = "emacs";
     autosuggestion.enable = true;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
+    oh-my-zsh.enable = true;
     history = {
       save = 10000;
       size = 10000;
-      path = "$HOME/.history";
+      path = "${config.xdg.configHome}/zsh/.zsh_history";
     };
     shellAliases = {
       x = "exit";
@@ -37,6 +44,14 @@
       t = "tmux new-session -A -s";
       df = "duf";
       ps = "procs";
+      ls = "eza ${ezaParams}";
+      l = "eza --git-ignore ${ezaParams}";
+      ll = "eza --all --header --long ${ezaParams}";
+      llm = "eza --all --header --long --sort=modified ${ezaParams}";
+      la = "eza -lbhHigUmuSa";
+      lx = "eza -lbhHigUmuSa@";
+      lt = "eza --tree ${ezaParams}";
+      tree = "eza --tree ${ezaParams}";
     };
     initContent = ''
       bindkey "^[[A" up-line-or-search
@@ -51,17 +66,11 @@
   programs.zoxide = {
     enable = true;
     enableZshIntegration = true;
-    options = [ "--cmd" "cd" ];
   };
 
   programs.eza = {
     enable = true;
-    enableZshIntegration = true;
-    extraOptions = [
-      "--header"
-      "--octal-permissions"
-      "--group-directories-first"
-    ];
+    enableZshIntegration = false;
   };
 
   programs.fzf = {
