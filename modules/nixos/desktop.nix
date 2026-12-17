@@ -13,6 +13,7 @@
   };
 
   # Wayland compositors (leaf + sway)
+  programs.dconf.enable = true;
   programs.leaf.enable = true;
 
   programs.sway = {

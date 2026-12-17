@@ -27,6 +27,30 @@
     };
   };
 
+  # System GTK3/GTK4 theming (adw-gtk3-dark + Nord palette overrides)
+  gtk = {
+    enable = true;
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
+    gtk3 = {
+      extraConfig.gtk-application-prefer-dark-theme = true;
+      extraCss = theme.render ../../config/gtk/gtk.css;
+    };
+    gtk4 = {
+      extraConfig.gtk-application-prefer-dark-theme = true;
+      extraCss = theme.render ../../config/gtk/gtk.css;
+    };
+  };
+
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+      gtk-theme = "adw-gtk3-dark";
+    };
+  };
+
   # Themed Wayland / Sway desktop configs (rendered from theme/palette.json)
   xdg.configFile = {
     "alacritty/alacritty.toml".text = theme.render ../../config/alacritty/alacritty.toml;
