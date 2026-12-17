@@ -139,6 +139,7 @@
     initialPassword = username;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOqUDGX4cXBDMZLeZliU3XmUKqNwupeGvyOiDmrIaXc7 jtdubs@boulder"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK2X81grk/FKpNBGDCW3bMs9HmTtpLc46c+/wANxuvpH jtdubs@pebble"
     ];
   };
 }
