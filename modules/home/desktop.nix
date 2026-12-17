@@ -68,6 +68,53 @@
     "wob/wob.ini".text = theme.render ../../config/wob/wob.ini;
   };
 
+  # Graphical session daemons (shared across leaf and sway via graphical-session.target)
+  systemd.user = {
+    startServices = "sd-switch";
+
+    services = {
+      waybar = {
+        Unit = {
+          Description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
+          Documentation = "https://github.com/Alexays/Waybar/wiki/";
+          PartOf = [ "graphical-session.target" ];
+          After = [ "graphical-session.target" ];
+          Requisite = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = "${pkgs.waybar}/bin/waybar";
+          ExecReload = "${pkgs.coreutils}/bin/kill -SIGUSR2 $MAINPID";
+          Restart = "on-failure";
+          RestartSec = 1;
+        };
+        Install = {
+          WantedBy = [ "graphical-session.target" ];
+        };
+      };
+
+      mako = {
+        Unit = {
+          Description = "Lightweight Wayland notification daemon";
+          Documentation = "man:mako(1)";
+          PartOf = [ "graphical-session.target" ];
+          After = [ "graphical-session.target" ];
+          Requisite = [ "graphical-session.target" ];
+        };
+        Service = {
+          Type = "dbus";
+          BusName = "org.freedesktop.Notifications";
+          ExecStart = "${pkgs.mako}/bin/mako";
+          ExecReload = "${pkgs.mako}/bin/makoctl reload";
+          Restart = "on-failure";
+          RestartSec = 1;
+        };
+        Install = {
+          WantedBy = [ "graphical-session.target" ];
+        };
+      };
+    };
+  };
+
   home.packages = with pkgs; [
     alacritty
     brightnessctl

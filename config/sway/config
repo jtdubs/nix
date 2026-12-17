@@ -28,9 +28,6 @@ client.focused_inactive $dark $dark $text
 client.unfocused $dark $dark $text
 client.background $dark
 
-# Bar
-bar swaybar_command waybar
-
 # Wob
 set $WOBSOCK $XDG_RUNTIME_DIR/wob.sock
 exec_always {

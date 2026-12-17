@@ -60,8 +60,7 @@ output-device "Office Monitor" {
 workspace "1" output="DP-1"
 workspace "2" output="eDP-1"
 
-spawn-at-startup "waybar"
-spawn-at-startup "mako"
+spawn-at-startup "fullstack"
 
 switches {
     lid-close { output-disable "eDP-1" }
@@ -76,6 +75,11 @@ window-rule {
 window-rule {
     match window-type="dialog"
     floating #true
+}
+
+window-rule {
+    match app-id="^io\\.github\\.jtdubs\\.fullstack$"
+    ring #true
 }
 
 // Passthrough ("default") bindings: locked-screen media, brightness, and screenshot keys.
