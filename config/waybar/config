@@ -6,10 +6,13 @@
     "modules-left": [
         "niri/workspaces",
         "sway/workspaces",
-        "sway/mode"
+        "sway/mode",
+        "ext/workspaces",
+        "custom/leaf"
     ],
     "modules-center": [],
     "modules-right": [
+        "tray",
         "custom/mullvad",
         "pulseaudio",
         "backlight",
@@ -17,6 +20,22 @@
         "battery",
         "clock"
     ],
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "ext/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-coordinates": true
+    },
+    "custom/leaf": {
+        "exec-if": "test -n \"$LEAF_SOCKET\"",
+        "exec": "leafctl waybar",
+        "return-type": "json",
+        "format": "<span style=\"italic\">{}</span>",
+        "restart-interval": 2
+    },
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },

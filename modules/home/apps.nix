@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   pkgs,
   theme,
   ...
@@ -9,15 +10,33 @@ let
     cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [ "--ignore-rust-version" ];
     cargoTestFlags = (old.cargoTestFlags or [ ]) ++ [ "--ignore-rust-version" ];
   });
+
+  geminiConfigTemplate = pkgs.writeText "gemini-config.json" (
+    theme.render ../../config/gemini/config/config.json
+  );
 in
 {
   imports = [
     ./vscode.nix
   ];
 
-  # Declarative Antigravity (Hub) & fullstack settings (themed from theme/palette.json)
-  home.file.".gemini/config/config.json".text =
-    theme.render ../../config/gemini/config/config.json;
+  # Antigravity mutates ~/.gemini/config/config.json at runtime (plugins, sidecars, hostname),
+  # so merge our themed settings into a mutable file instead of a read-only Nix store symlink.
+  home.activation.mergeGeminiConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    cfg="$HOME/.gemini/config/config.json"
+    mkdir -p "$(dirname "$cfg")"
+    if [ -L "$cfg" ]; then
+      rm -f "$cfg"
+    fi
+    tmp="$(mktemp "$cfg.tmp.XXXXXX")"
+    if [ -f "$cfg" ]; then
+      ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$cfg" ${geminiConfigTemplate} > "$tmp"
+    else
+      cp ${geminiConfigTemplate} "$tmp"
+    fi
+    chmod 600 "$tmp"
+    mv "$tmp" "$cfg"
+  '';
 
   xdg.configFile = {
     "fullstack/config.kdl".source = ../../config/fullstack/config.kdl;

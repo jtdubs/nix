@@ -3,31 +3,27 @@
   pkgs,
   ...
 }:
-let
-  leafPkg = inputs.leaf.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-    cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [ "--ignore-rust-version" ];
-  });
-in
 {
+  imports = [ inputs.leaf.nixosModules.default ];
+
   # Graphics & firmware
   hardware = {
     enableAllFirmware = true;
     graphics.enable = true;
   };
 
-  # Wayland / Sway
+  # Wayland compositors (leaf + sway)
+  programs.leaf.enable = true;
+
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
   };
 
-  # Register Wayland sessions for greetd/tuigreet (sway and leaf)
+  # Register sway session alongside leaf (leaf is registered by programs.leaf)
   services.displayManager.sessionPackages = [
     pkgs.sway
-    leafPkg
   ];
-  environment.pathsToLink = [ "/share/wayland-sessions" ];
-  systemd.packages = [ leafPkg ];
 
   # Lightweight Wayland greeter (greetd + tuigreet)
   # Automatically discovers Wayland sessions (sway, and later leaf), defaulting to sway
@@ -87,7 +83,6 @@ in
 
   environment.systemPackages = with pkgs; [
     foot # fallback terminal
-    leafPkg
     polkit_gnome
     xdg-utils
     wl-clipboard

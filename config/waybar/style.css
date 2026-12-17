@@ -35,7 +35,8 @@ tooltip label {
     border-bottom: 3px solid #${palette.snow2};
 }
 
-#workspaces button.focused {
+#workspaces button.focused,
+#workspaces button.active {
     background-color: #${palette.night3};
     border-bottom: 3px solid #${palette.snow2};
 }
@@ -45,12 +46,14 @@ tooltip label {
 }
 
 #mode,
+#tray,
 #clock,
 #battery,
 #pulseaudio,
 #backlight,
 #network,
-#custom-mullvad {
+#custom-mullvad,
+#custom-leaf {
     padding: 0 10px;
     margin: 0 4px;
     color: #${palette.snow2};
@@ -86,4 +89,16 @@ tooltip label {
 
 #custom-mullvad.connecting {
     color: #${palette.auroraYellow};
+}
+
+#custom-leaf.monocle {
+    background-color: #${palette.night3};
+    border-bottom: 3px solid #${palette.snow2};
+    font-weight: bold;
+}
+
+#custom-leaf.mode-resize {
+    background-color: #${palette.auroraYellow};
+    color: #${palette.night0};
+    font-weight: bold;
 }
