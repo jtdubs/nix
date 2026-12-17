@@ -141,6 +141,10 @@
           hostName = "pebble";
           extraHomeModules = [ ./hosts/pebble/home.nix ];
         };
+        boulder = mkHost {
+          hostName = "boulder";
+          extraHomeModules = [ ./hosts/boulder/home.nix ];
+        };
       };
     };
 }
