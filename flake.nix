@@ -105,8 +105,37 @@
             ./hosts/${hostName}
           ] ++ extraModules;
         };
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      forAllSystems =
+        f:
+        nixpkgs.lib.genAttrs systems (
+          system:
+          f (
+            import nixpkgs {
+              inherit system;
+              config.allowUnfree = true;
+            }
+          )
+        );
     in
     {
+      devShells = forAllSystems (pkgs: {
+        default = pkgs.mkShell {
+          name = "nix-config";
+          packages = with pkgs; [
+            deadnix
+            jq
+            nh
+            nil
+            nixfmt
+            statix
+          ];
+        };
+      });
+
       nixosConfigurations = {
         pebble = mkHost {
           hostName = "pebble";
