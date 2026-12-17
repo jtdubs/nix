@@ -76,7 +76,7 @@ mode "default" {
     bindsym $mod+Shift+c reload
 
     # Logout / Lock
-    bindsym $mod+ctrl+Shift+l exec swaylock
+    bindsym $mod+ctrl+Shift+l exec hyprlock
     bindsym $mod+Shift+q      exec swaymsg exit
 
     # Layout

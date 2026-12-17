@@ -14,6 +14,7 @@
   services.fprintd.enable = true;
   security.pam.services = {
     login.fprintAuth = false;
-    swaylock.fprintAuth = true;
+    greetd.fprintAuth = false;
+    hyprlock.fprintAuth = false; # hyprlock talks to fprintd natively over D-Bus
   };
 }

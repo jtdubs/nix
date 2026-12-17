@@ -38,11 +38,11 @@
     };
   };
 
-  # Keyring & PAM
+  # Keyring, lock screen & PAM
   services.gnome.gnome-keyring.enable = true;
+  programs.hyprlock.enable = true; # also enables services.hypridle and PAM hyprlock
   security.pam.services = {
     greetd.enableGnomeKeyring = true;
-    swaylock = { };
   };
 
   # Polkit authentication agent (Wayland)

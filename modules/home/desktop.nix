@@ -54,10 +54,11 @@
   # Themed Wayland / Sway desktop configs (rendered from theme/palette.json)
   xdg.configFile = {
     "alacritty/alacritty.toml".text = theme.render ../../config/alacritty/alacritty.toml;
+    "hypr/hypridle.conf".source = ../../config/hypr/hypridle.conf;
+    "hypr/hyprlock.conf".text = theme.render ../../config/hypr/hyprlock.conf;
     "leaf/config.kdl".text = theme.render ../../config/leaf/config.kdl;
     "mako/config".text = theme.render ../../config/mako/config;
     "sway/config".text = theme.render ../../config/sway/config;
-    "swaylock/config".text = theme.render ../../config/swaylock/config;
     "tofi/config".text = theme.render ../../config/tofi/config;
     "waybar/config".text = theme.render ../../config/waybar/config;
     "waybar/style.css".text = theme.render ../../config/waybar/style.css;
@@ -129,8 +130,6 @@
     seahorse
     slurp
     swaybg
-    swayidle
-    swaylock
     tofi
     waybar
     wdisplays

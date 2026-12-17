@@ -33,7 +33,6 @@ input {
     }
     touchpad {
         tap #true
-        dwt #false
     }
 }
 
@@ -185,7 +184,7 @@ mode "layout" {
     r { spawn "sh" "-c" "tofi-drun | xargs -r sh -c 'exec \"$@\"' _" }
     Shift+r { spawn "sh" "-c" "tofi-run | xargs -r sh -c 'exec \"$@\"' _" }
     Shift+c { reload-config }
-    Ctrl+Shift+l { spawn "swaylock" }
+    Ctrl+Shift+l { spawn "hyprlock" }
     Shift+q { exit }
 
     // Mode escape hatch (latches from Quasi-Layout; exits from Latched Layout)
