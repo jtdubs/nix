@@ -4,7 +4,7 @@ Multi-host NixOS + Home Manager configuration.
 
 ## Structure
 
-- `flake.nix` — Flake inputs, `pkgs.unstable` overlay, and `mkHost` builder
+- `flake.nix` — Flake inputs, `pkgs.unstable` overlay, and `mkHost` / `mkHome` builders
 - `theme/` — Centralized Nord palette (`palette.json`) and `${palette.*}` template renderer (`lib.nix`)
 - `config/` — Plain, syntax-highlighted app configs using `${palette.*}` placeholders
 - `modules/nixos/` — Shared OS modules (`core`, `desktop`, `dev-compat`, `laptop`, `nvidia`)
@@ -14,11 +14,14 @@ Multi-host NixOS + Home Manager configuration.
 ## Day-to-Day Usage
 
 ```bash
-# Apply OS + Home Manager changes (with clean diffs)
+# Apply Home Manager / dotfile changes (fast, no sudo, no boot entries)
+nh home switch
+
+# Apply NixOS system-level changes
 nh os switch
 
-# Update flake inputs and rebuild
-nix flake update && nh os switch
+# Update flake inputs and rebuild everything
+nix flake update && nh os switch && nh home switch
 ```
 
 ## Fresh Install (from NixOS Minimal ISO)

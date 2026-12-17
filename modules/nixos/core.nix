@@ -23,7 +23,7 @@
     enable = true;
     clean = {
       enable = true;
-      extraArgs = "--keep-since 14d --keep 5";
+      extraArgs = "--keep-since 7d --keep 5";
     };
     flake = "/home/${username}/dev/nix";
   };

@@ -29,4 +29,4 @@ sudo nix \
 echo "==> Installing NixOS for $HOST..."
 sudo nixos-install --no-root-passwd --flake ".#$HOST"
 
-echo "==> Done! Reboot when ready (default user password is your username — change it with 'passwd')."
+echo "==> Done! Reboot when ready (default user password is your username — change it with 'passwd', then run 'nh home switch' to apply user configs)."

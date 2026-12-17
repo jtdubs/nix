@@ -52,13 +52,23 @@
         };
       };
 
+      mkPkgs =
+        system:
+        import nixpkgs {
+          inherit system;
+          overlays = [
+            unstableOverlay
+            nix-vscode-extensions.overlays.default
+          ];
+          config.allowUnfree = true;
+        };
+
       mkHost =
         {
           hostName,
           system ? "x86_64-linux",
           username ? "jtdubs",
           extraModules ? [ ],
-          extraHomeModules ? [ ],
         }:
         nixpkgs.lib.nixosSystem {
           inherit system;
@@ -74,36 +84,36 @@
             {
               nixpkgs.overlays = [
                 unstableOverlay
-                nix-vscode-extensions.overlays.default
               ];
               nixpkgs.config.allowUnfree = true;
             }
             disko.nixosModules.disko
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                backupFileExtension = "hm-backup";
-                extraSpecialArgs = {
-                  inherit
-                    inputs
-                    theme
-                    hostName
-                    username
-                    ;
-                };
-                users.${username} = {
-                  imports = [
-                    ./modules/home/core.nix
-                    ./modules/home/desktop.nix
-                    ./modules/home/apps.nix
-                  ] ++ extraHomeModules;
-                };
-              };
-            }
             ./hosts/${hostName}
           ] ++ extraModules;
+        };
+
+      mkHome =
+        {
+          hostName,
+          system ? "x86_64-linux",
+          username ? "jtdubs",
+          extraHomeModules ? [ ],
+        }:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = mkPkgs system;
+          extraSpecialArgs = {
+            inherit
+              inputs
+              theme
+              hostName
+              username
+              ;
+          };
+          modules = [
+            ./modules/home/core.nix
+            ./modules/home/desktop.nix
+            ./modules/home/apps.nix
+          ] ++ extraHomeModules;
         };
       systems = [
         "x86_64-linux"
@@ -137,11 +147,16 @@
       });
 
       nixosConfigurations = {
-        pebble = mkHost {
+        pebble = mkHost { hostName = "pebble"; };
+        boulder = mkHost { hostName = "boulder"; };
+      };
+
+      homeConfigurations = {
+        "jtdubs@pebble" = mkHome {
           hostName = "pebble";
           extraHomeModules = [ ./hosts/pebble/home.nix ];
         };
-        boulder = mkHost {
+        "jtdubs@boulder" = mkHome {
           hostName = "boulder";
           extraHomeModules = [ ./hosts/boulder/home.nix ];
         };

@@ -1,6 +1,6 @@
 # Agent Orientation for `nix` (Multi-Host NixOS & Home Manager)
 
-This repository declaratively manages the user's NixOS machines (`pebble`, and future hosts like `beefcake`) using a single Flake with integrated Home Manager, Disko, and a centralized Nord theming system.
+This repository declaratively manages the user's NixOS machines (`pebble`, `boulder`) using a single Flake with standalone Home Manager, Disko, and a centralized Nord theming system.
 
 ## Architecture & Layout
 
@@ -20,9 +20,9 @@ install.sh           # Fresh-install script (Disko + nixos-install --no-root-pas
 
 ### Core Conventions
 - **Channels & Overlays:** Base OS uses latest stable (`nixos-26.11` + `home-manager/release-26.11`). Fast-moving packages are pulled via the `pkgs.unstable.<pkg>` overlay—do **not** pass separate `stable`/`unstable` `specialArgs`.
-- **Integrated Home Manager:** Home Manager is wired as a NixOS module (`useGlobalPkgs = true`, `useUserPackages = true`). One `nh os switch` updates both OS and user configs.
-- **Rebuild Tooling:** Use `nh os switch` (configured in `modules/nixos/core.nix`). `programs.nh.clean` handles automatic garbage collection—do **not** also enable `nix.gc.automatic`.
-- **Adding a New Host:** Create `hosts/<name>/{default.nix,hardware.nix,disks.nix,home.nix}`, import the relevant `modules/nixos/*` profiles (e.g., `nvidia.nix`, `gaming.nix`, or `laptop.nix`), and register it with `mkHost` in `flake.nix`.
+- **Standalone Home Manager:** Home Manager is exposed separately via `homeConfigurations."<user>@<host>"` (`mkHome` in `flake.nix`). Use `nh home switch` for fast user/dotfile updates and `nh os switch` for OS-level changes.
+- **Rebuild Tooling:** Use `nh os switch` and `nh home switch` (configured in `modules/nixos/core.nix`). `programs.nh.clean` handles automatic garbage collection (`--keep-since 7d --keep 5`)—do **not** also enable `nix.gc.automatic`.
+- **Adding a New Host:** Create `hosts/<name>/{default.nix,hardware.nix,disks.nix,home.nix}`, import the relevant `modules/nixos/*` profiles (e.g., `nvidia.nix`, `gaming.nix`, or `laptop.nix`), and register it with `mkHost` and `mkHome` in `flake.nix`.
 - **Storage Standard:** Disko GPT with a `1G` `/boot` ESP (`vfat`) and `btrfs` subvolumes (`/root`, `/home`, `/nix`) mounted with `compress=zstd,noatime`.
 
 ## Centralized Theming (`theme/`)
@@ -44,7 +44,7 @@ install.sh           # Fresh-install script (Disko + nixos-install --no-root-pas
 - Installed system-wide as flake inputs in `flake.nix` (following `nixpkgs-unstable`).
 - Promote new GitHub commits to the installed system with:
   ```bash
-  nix flake update leaf fullstack && nh os switch
+  nix flake update leaf fullstack && nh os switch && nh home switch
   ```
 - For local development, clone the repo and use `direnv` + `nix-direnv` (`use flake` in `.envrc`) with the repo's `devShells.default`.
 - To test an unpushed local checkout system-wide:
