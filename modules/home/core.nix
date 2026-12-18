@@ -32,7 +32,6 @@ in
     autosuggestion.enable = true;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
-    oh-my-zsh.enable = true;
     history = {
       save = 10000;
       size = 10000;

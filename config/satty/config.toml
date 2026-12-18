@@ -1,0 +1,19 @@
+[general]
+early-exit = true
+initial-tool = "brush"
+copy-command = "wl-copy"
+annotation-size-factor = 1
+save-after-copy = false
+disable-notifications = false
+
+[color-palette]
+palette = [
+    "#${palette.auroraRed}",
+    "#${palette.auroraOrange}",
+    "#${palette.auroraYellow}",
+    "#${palette.auroraGreen}",
+    "#${palette.frost1}",
+    "#${palette.auroraPurple}",
+    "#${palette.snow2}",
+    "#${palette.night0}",
+]

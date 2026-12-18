@@ -5,11 +5,6 @@
   ...
 }:
 {
-  # Nix store files have epoch-0 timestamps, so tofi-drun's cache doesn't notice new apps
-  home.activation.clearTofiCache = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    rm -f "$HOME/.cache/tofi-drun"
-  '';
-
   home.sessionVariables = {
     BROWSER = "google-chrome-stable";
     NIXOS_OZONE_WL = "1";
@@ -51,15 +46,16 @@
     };
   };
 
-  # Themed Wayland / Sway desktop configs (rendered from theme/palette.json)
+  # Themed Wayland desktop configs (rendered from theme/palette.json)
   xdg.configFile = {
-    "alacritty/alacritty.toml".text = theme.render ../../config/alacritty/alacritty.toml;
+    "foot/foot.ini".text = theme.render ../../config/foot/foot.ini;
+    "fuzzel/fuzzel.ini".text = theme.render ../../config/fuzzel/fuzzel.ini;
     "hypr/hypridle.conf".source = lib.mkDefault ../../config/hypr/hypridle.conf;
     "hypr/hyprlock.conf".text = theme.render ../../config/hypr/hyprlock.conf;
     "leaf/config.kdl".text = theme.render ../../config/leaf/config.kdl;
     "mako/config".text = theme.render ../../config/mako/config;
-    "sway/config".text = theme.render ../../config/sway/config;
-    "tofi/config".text = theme.render ../../config/tofi/config;
+    "satty/config.toml".text = theme.render ../../config/satty/config.toml;
+    "swayosd/style.css".text = theme.render ../../config/swayosd/style.css;
     "waybar/config".text = theme.render ../../config/waybar/config;
     "waybar/style.css".text = theme.render ../../config/waybar/style.css;
     "waybar/scripts/mullvad.sh" = {
@@ -68,14 +64,17 @@
     };
   };
 
-  # Graphical session daemons (shared across leaf and sway via graphical-session.target)
+  # On-screen display for volume & brightness
+  services.swayosd.enable = true;
+
+  # Graphical session daemons (managed via graphical-session.target)
   systemd.user = {
     startServices = "sd-switch";
 
     services = {
       waybar = {
         Unit = {
-          Description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
+          Description = "Highly customizable Wayland bar";
           Documentation = "https://github.com/Alexays/Waybar/wiki/";
           PartOf = [ "graphical-session.target" ];
           After = [ "graphical-session.target" ];
@@ -116,17 +115,19 @@
   };
 
   home.packages = with pkgs; [
-    alacritty
     brightnessctl
-    feh
+    foot
+    fuzzel
     grim
+    hyprpicker
     iwgtk
     libnotify
+    loupe
     mako
     overskride
-    pavucontrol
+    pwvucontrol
+    satty
     slurp
-    tofi
     waybar
     wdisplays
     wlopm

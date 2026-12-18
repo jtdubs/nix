@@ -39,7 +39,7 @@
   "editor.inlayHints.enabled": "offUnlessPressed",
   "git.confirmSync": false,
   "python.languageServer": "Default",
-  "terminal.external.linuxExec": "alacritty",
+  "terminal.external.linuxExec": "foot",
   "workbench.colorCustomizations": {
     "terminal.background": "#${palette.night0}",
     "terminal.foreground": "#${palette.snow0}",

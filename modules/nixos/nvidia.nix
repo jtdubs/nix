@@ -24,9 +24,6 @@
     NVD_BACKEND = "direct";
   };
 
-  # Allow Sway fallback session to launch cleanly on NVIDIA
-  programs.sway.extraOptions = [ "--unsupported-gpu" ];
-
   environment.systemPackages = with pkgs; [
     nvtopPackages.nvidia
   ];

@@ -67,7 +67,7 @@ switches {
 }
 
 window-rule {
-    match app-id="polkit-gnome-authentication-agent-1"
+    match app-id="^gay\\.vaskel\\.soteria$"
     floating #true
 }
 
@@ -83,13 +83,14 @@ window-rule {
 
 // Passthrough ("default") bindings: locked-screen media, brightness, and screenshot keys.
 binds {
-    XF86MonBrightnessDown allow-when-locked=#true { spawn "brightnessctl" "set" "5%-" }
-    XF86MonBrightnessUp   allow-when-locked=#true { spawn "brightnessctl" "set" "5%+" }
-    XF86AudioMute         allow-when-locked=#true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle" }
-    XF86AudioRaiseVolume  allow-when-locked=#true { spawn "sh" "-c" "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+" }
-    XF86AudioLowerVolume  allow-when-locked=#true { spawn "sh" "-c" "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" }
-    Print                 allow-when-locked=#true { spawn "sh" "-c" "notify-send \"$($HOME/bin/farge --stdout --no-preview | tee >(wl-copy))\"" }
-    Mod4+Print            allow-when-locked=#true { spawn "sh" "-c" "grim -g \"$(slurp -d)\"" }
+    XF86MonBrightnessDown allow-when-locked=#true { spawn "swayosd-client" "--brightness" "lower" }
+    XF86MonBrightnessUp   allow-when-locked=#true { spawn "swayosd-client" "--brightness" "raise" }
+    XF86AudioMute         allow-when-locked=#true { spawn "swayosd-client" "--output-volume" "mute-toggle" }
+    XF86AudioRaiseVolume  allow-when-locked=#true { spawn "swayosd-client" "--output-volume" "raise" }
+    XF86AudioLowerVolume  allow-when-locked=#true { spawn "swayosd-client" "--output-volume" "lower" }
+    Print                 allow-when-locked=#true { spawn "sh" "-c" "geom=$(slurp -d) || exit 0; mkdir -p \"$HOME/Pictures/Screenshots\"; grim -g \"$geom\" - | satty -f - --output-filename \"$HOME/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png\"" }
+    Shift+Print           allow-when-locked=#true { spawn "sh" "-c" "geom=$(slurp -d) || exit 0; grim -g \"$geom\" - | wl-copy && notify-send 'Screenshot copied'" }
+    Mod4+Print            allow-when-locked=#true { spawn "sh" "-c" "c=$(hyprpicker -a); [ -n \"$c\" ] && notify-send 'Color picked' \"$c\"" }
 }
 
 // Layout mode (active while holding `Mod4` in Quasi-Layout, or hands-free after `Mod4+Escape`).
@@ -179,10 +180,10 @@ mode "layout" {
     Shift+0 { move-to-workspace "10" }
 
     // Launchers, Apps & Session
-    Return { spawn "alacritty" }
+    Return { spawn "foot" }
     c { spawn "google-chrome-stable" }
-    r { spawn "sh" "-c" "tofi-drun | xargs -r sh -c 'exec \"$@\"' _" }
-    Shift+r { spawn "sh" "-c" "tofi-run | xargs -r sh -c 'exec \"$@\"' _" }
+    r { spawn "fuzzel" }
+    Shift+r { spawn "sh" "-c" "IFS=:; for d in $PATH; do [ -d \"$d\" ] && ls -1 \"$d\"; done 2>/dev/null | sort -u | fuzzel --dmenu -p 'exec: ' | xargs -r sh -c 'exec \"$@\"' _" }
     Shift+c { reload-config }
     Ctrl+Shift+l { spawn "hyprlock" }
     Shift+q { exit }

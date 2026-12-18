@@ -12,27 +12,17 @@
     graphics.enable = true;
   };
 
-  # Wayland compositors (leaf + sway)
+  # Wayland compositor (leaf)
   programs.dconf.enable = true;
   programs.leaf.enable = true;
 
-  programs.sway = {
-    enable = true;
-    wrapperFeatures.gtk = true;
-  };
-
-  # Register sway session alongside leaf (leaf is registered by programs.leaf)
-  services.displayManager.sessionPackages = [
-    pkgs.sway
-  ];
-
   # Lightweight Wayland greeter (greetd + tuigreet)
-  # Automatically discovers Wayland sessions (sway, and later leaf), defaulting to sway
+  # Automatically discovers Wayland sessions registered in sessionPackages (leaf)
   services.greetd = {
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions /run/current-system/sw/share/wayland-sessions --cmd sway";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions /run/current-system/sw/share/wayland-sessions --cmd leaf";
         user = "greeter";
       };
     };
@@ -45,21 +35,8 @@
     greetd.enableGnomeKeyring = true;
   };
 
-  # Polkit authentication agent (Wayland)
-  systemd.user.services.polkit-gnome-authentication-agent-1 = {
-    description = "polkit-gnome-authentication-agent-1";
-    partOf = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    requisite = [ "graphical-session.target" ];
-    wantedBy = [ "graphical-session.target" ];
-    serviceConfig = {
-      Type = "simple";
-      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-      Restart = "on-failure";
-      RestartSec = 1;
-      TimeoutStopSec = 10;
-    };
-  };
+  # Polkit authentication agent (Wayland GTK4)
+  security.soteria.enable = true;
 
   # XDG Desktop Portals (screen sharing, file pickers, etc.)
   xdg.portal = {
@@ -67,6 +44,18 @@
     wlr.enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
+
+  # Graphical file manager (Thunar + GVfs for Trash/USB/SFTP + Tumbler thumbnails)
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [
+      thunar-archive-plugin
+      thunar-volman
+    ];
+  };
+  programs.xfconf.enable = true;
+  services.gvfs.enable = true;
+  services.tumbler.enable = true;
 
   # Power profiles (Waybar indicator & balanced/performance/power-saver switching)
   services.power-profiles-daemon.enable = true;
@@ -90,8 +79,8 @@
   };
 
   environment.systemPackages = with pkgs; [
+    file-roller # archive backend for thunar-archive-plugin
     piper # GUI for ratbagd (Logitech G502 X)
-    polkit_gnome
     xdg-utils
     wl-clipboard
   ];

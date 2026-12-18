@@ -35,9 +35,7 @@ install.sh           # Fresh-install script (Disko + nixos-install --no-root-pas
 
 ## Desktop & Window Managers
 
-- **Greeter:** `greetd` + `tuigreet` auto-discovers Wayland sessions registered in `services.displayManager.sessionPackages` (`sway` and `leaf`).
-- **Host-specific outputs:** `config/sway/config` includes `~/.config/sway/outputs.conf`, defined per-host in `hosts/<host>/home.nix`.
-- **`tofi-drun` cache:** Because `/nix/store` files have epoch-0 timestamps, `tofi-drun` won't notice new apps unless its cache is cleared. `home.activation.clearTofiCache` in `modules/home/desktop.nix` handles this automatically on every switch.
+- **Greeter:** `greetd` + `tuigreet` auto-discovers Wayland sessions registered in `services.displayManager.sessionPackages` (`leaf`).
 
 ## First-Party Projects (`leaf`, `fullstack`)
 
