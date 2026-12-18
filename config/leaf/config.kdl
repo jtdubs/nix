@@ -9,6 +9,7 @@ general {
     inner-gap 0
     outer-gap 0
     background "#${palette.night0}"
+    warp-cursor "window"
 }
 
 theme {
@@ -178,6 +179,12 @@ mode "layout" {
     Shift+9 { move-to-workspace "9" }
     "0" { workspace "10" }
     Shift+0 { move-to-workspace "10" }
+
+    // Monitors
+    comma { focus-monitor "prev" }
+    period { focus-monitor "next" }
+    Shift+comma { move-workspace-to-output "prev" }
+    Shift+period { move-workspace-to-output "next" }
 
     // Launchers, Apps & Session
     Return { spawn "foot" }
