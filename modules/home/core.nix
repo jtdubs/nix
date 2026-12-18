@@ -116,6 +116,26 @@ in
         email = "jtdubs@gmail.com";
       };
       ui.merge-editor = "meld";
+      aliases = {
+        # Fetch and start a fresh change on the default branch
+        pull = [
+          "util"
+          "exec"
+          "--"
+          "sh"
+          "-c"
+          "jj git fetch && jj new 'trunk()'"
+        ];
+        # Fetch and rebase current work onto the default branch
+        sync = [
+          "util"
+          "exec"
+          "--"
+          "sh"
+          "-c"
+          "jj git fetch && jj rebase -d 'trunk()'"
+        ];
+      };
     };
   };
 
