@@ -67,11 +67,11 @@ in
       vlc
     ])
     ++ (with pkgs.unstable; [
-      antigravity-hub
       blender
       inkscape
     ])
     ++ [
+      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-hub
       fullstackPkg
     ];
 }

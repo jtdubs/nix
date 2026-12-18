@@ -30,6 +30,11 @@
       url = "github:jtdubs/fullstack";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
