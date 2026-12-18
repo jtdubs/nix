@@ -31,6 +31,10 @@
   # Keyring, lock screen & PAM
   services.gnome.gnome-keyring.enable = true;
   programs.hyprlock.enable = true; # also enables services.hypridle and PAM hyprlock
+  systemd.user.services.hypridle.path = with pkgs; [
+    brightnessctl
+    wlopm
+  ];
   security.pam.services = {
     greetd.enableGnomeKeyring = true;
   };

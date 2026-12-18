@@ -15,4 +15,10 @@
       "5"
     ];
   };
+
+  # batsignal defers SIGTERM until its 60s poll sleep finishes, which holds
+  # graphical-session.target open across a quick logout/login and prevents
+  # WantedBy=graphical-session.target services (waybar, swayosd, hypridle, ...)
+  # from restarting.
+  systemd.user.services.batsignal.Service.KillSignal = "SIGKILL";
 }
