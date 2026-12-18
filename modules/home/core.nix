@@ -28,14 +28,27 @@ in
   programs.zsh = {
     enable = true;
     dotDir = "${config.xdg.configHome}/zsh";
-    defaultKeymap = "emacs";
-    autosuggestion.enable = true;
-    enableCompletion = true;
-    syntaxHighlighting.enable = true;
+    enableCompletion = false; # Handled by Prezto's completion module
     history = {
       save = 10000;
       size = 10000;
       path = "${config.xdg.configHome}/zsh/.zsh_history";
+    };
+    prezto = {
+      enable = true;
+      caseSensitive = false;
+      editor.keymap = "emacs";
+      pmodules = [
+        "environment"
+        "terminal"
+        "editor"
+        "history"
+        "directory"
+        "completion"
+        "syntax-highlighting"
+        "history-substring-search"
+        "autosuggestions"
+      ];
     };
     shellAliases = {
       x = "exit";
@@ -52,10 +65,6 @@ in
       lt = "eza --tree ${ezaParams}";
       tree = "eza --tree ${ezaParams}";
     };
-    initContent = ''
-      bindkey "^[[A" up-line-or-search
-      bindkey "^[[B" down-line-or-search
-    '';
   };
 
   # Prompt & navigation
