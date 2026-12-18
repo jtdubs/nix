@@ -1,15 +1,13 @@
 { pkgs, ... }:
 {
-  # Power management (pairs cleanly with Framework + nixos-hardware)
-  services.power-profiles-daemon.enable = true;
+  # Power management (power-profiles-daemon is enabled in desktop.nix)
   services.upower = {
     enable = true;
     # zram-only swap cannot hibernate/hybrid-sleep; shut down cleanly at critical battery
     criticalPowerAction = "PowerOff";
   };
 
-  # Firmware (LVFS) & Thunderbolt/USB4 dock authorization
-  services.fwupd.enable = true;
+  # Thunderbolt/USB4 dock authorization (fwupd is enabled in core.nix)
   services.hardware.bolt.enable = true;
 
   # Power button & lid behavior

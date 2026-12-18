@@ -62,7 +62,6 @@ in
           "--ozone-platform=wayland"
         ];
       })
-      mpv
       remmina
       vlc
     ])

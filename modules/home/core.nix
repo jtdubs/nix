@@ -162,7 +162,6 @@ in
   };
 
   home.packages = with pkgs; [
-    ansible
     btop
     duf
     fd
@@ -170,7 +169,6 @@ in
     meld
     nixfmt
     p7zip
-    pass
     procs
     rclone
     ripgrep

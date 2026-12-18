@@ -68,6 +68,12 @@
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
+  # Power profiles (Waybar indicator & balanced/performance/power-saver switching)
+  services.power-profiles-daemon.enable = true;
+
+  # Gaming mouse configuration daemon (Logitech G502 X via Piper)
+  services.ratbagd.enable = true;
+
   # Flatpak for upstream GUI apps when desired
   services.flatpak.enable = true;
 
@@ -84,7 +90,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    foot # fallback terminal
+    piper # GUI for ratbagd (Logitech G502 X)
     polkit_gnome
     xdg-utils
     wl-clipboard

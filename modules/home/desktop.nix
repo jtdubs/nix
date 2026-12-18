@@ -66,7 +66,6 @@
       source = ../../config/waybar/scripts/mullvad.sh;
       executable = true;
     };
-    "wob/wob.ini".text = theme.render ../../config/wob/wob.ini;
   };
 
   # Graphical session daemons (shared across leaf and sway via graphical-session.target)
@@ -120,21 +119,16 @@
     alacritty
     brightnessctl
     feh
-    fuzzel
     grim
     iwgtk
     libnotify
     mako
     overskride
     pavucontrol
-    pulseaudio
-    seahorse
     slurp
-    swaybg
     tofi
     waybar
     wdisplays
     wlopm
-    wob
   ];
 }

@@ -57,8 +57,18 @@
     gui.enable = true;
   };
 
-  # Compressed in-RAM swap
+  # Compressed in-RAM swap & OOM guard
   zramSwap.enable = true;
+  services.earlyoom.enable = true;
+
+  # Storage & firmware maintenance (Btrfs, NVMe, LVFS)
+  services.fstrim.enable = true;
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+  };
+  services.smartd.enable = true;
+  services.fwupd.enable = true;
 
   # Incus system containers & VMs
   virtualisation.incus.enable = true;
@@ -85,6 +95,19 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    # Allow dynamic sample-rate switching (e.g. Schiit Modi 3+ DAC up to 192 kHz)
+    extraConfig.pipewire."99-allowed-rates" = {
+      "context.properties" = {
+        "default.clock.allowed-rates" = [
+          44100
+          48000
+          88200
+          96000
+          176400
+          192000
+        ];
+      };
+    };
   };
 
   # Security
@@ -122,6 +145,12 @@
     };
   };
 
+  # Core storage & hardware diagnostics
+  environment.systemPackages = with pkgs; [
+    nvme-cli
+    smartmontools
+  ];
+
   # User account
   programs.zsh.enable = true;
   users.users.${username} = {
@@ -132,7 +161,6 @@
       "wheel"
       "audio"
       "video"
-      "podman"
       "incus-admin"
     ];
     shell = pkgs.zsh;
