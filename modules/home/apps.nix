@@ -14,6 +14,19 @@ let
   geminiConfigTemplate = pkgs.writeText "gemini-config.json" (
     theme.render ../../config/gemini/config/config.json
   );
+
+  chromeWebgpu = pkgs.writeShellScriptBin "google-chrome-webgpu" ''
+    exec ${pkgs.google-chrome}/bin/google-chrome-stable \
+      --user-data-dir="$HOME/.config/google-chrome-webgpu" \
+      --class=google-chrome-webgpu \
+      --ozone-platform=x11 \
+      --use-gl=angle \
+      --use-angle=vulkan \
+      --enable-unsafe-webgpu \
+      --enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE \
+      --ignore-gpu-blocklist \
+      "$@"
+  '';
 in
 {
   imports = [
@@ -51,6 +64,24 @@ in
     "fullstack/style.css".text = theme.render ../../config/fullstack/style.css;
   };
 
+  xdg.desktopEntries.google-chrome-webgpu = {
+    name = "Google Chrome (WebGPU)";
+    genericName = "Web Browser";
+    comment = "Google Chrome with X11 + Vulkan WebGPU enabled";
+    exec = "${chromeWebgpu}/bin/google-chrome-webgpu %U";
+    icon = "google-chrome";
+    terminal = false;
+    categories = [
+      "Network"
+      "WebBrowser"
+    ];
+    mimeType = [
+      "text/html"
+      "x-scheme-handler/http"
+      "x-scheme-handler/https"
+    ];
+  };
+
   home.packages =
     (with pkgs; [
       bitwarden-desktop
@@ -70,6 +101,7 @@ in
       inkscape
     ])
     ++ [
+      chromeWebgpu
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-hub
       fullstackPkg
     ];
