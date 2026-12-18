@@ -139,6 +139,17 @@ in
     };
   };
 
+  # Tmux
+  programs.tmux = {
+    enable = true;
+    plugins = with pkgs.tmuxPlugins; [
+      better-mouse-mode
+      nord
+      prefix-highlight
+    ];
+    extraConfig = theme.render ../../config/tmux/tmux.conf;
+  };
+
   # Neovim
   programs.neovim = {
     enable = true;
@@ -152,9 +163,6 @@ in
     "nvim/lua/theme.lua".text = theme.render ../../config/nvim/lua/theme.lua;
     "nvim/colors/nord.vim".text = theme.render ../../config/nvim/colors/nord.vim;
     "nvim/lazy-lock.json".source = ../../config/nvim/lazy-lock.json;
-
-    # Tmux
-    "tmux/tmux.conf".text = theme.render ../../config/tmux/tmux.conf;
 
     # btop
     "btop/btop.conf".text = theme.render ../../config/btop/btop.conf;
@@ -172,7 +180,6 @@ in
     procs
     rclone
     ripgrep
-    tmux
     units
     xxd
   ];
