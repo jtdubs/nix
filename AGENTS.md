@@ -68,5 +68,5 @@ install.sh           # Fresh-install script (Disko + nixos-install --no-root-pas
   - Use `programs.zsh.initContent` (not `initExtra`).
   - Use `programs.git.settings` (not `userName`/`userEmail`/`extraConfig`).
 - **Neovim:** Keep `programs.neovim` on the matching 26.11 `neovim-unwrapped` (mixing `pkgs.unstable.neovim-unwrapped` with 26.11's `wrapNeovim` can break desktop file patching).
-- **SSH access:** `modules/nixos/core.nix` enables key-only `openssh` with the user's `beefcake` public key so hosts can be managed/debugged over SSH immediately after install.
+- **SSH access:** `modules/nixos/core.nix` enables key-only `openssh` with the user's `boulder` and `pebble` public keys so hosts can be managed/debugged over SSH immediately after install.
 - **Git hygiene:** Always keep `flake.lock` committed and pushed when adding or updating flake inputs.
