@@ -38,7 +38,7 @@ input {
 
 output-port "eDP-1" {
     mode "2256x1504@59.999"
-    position x=1920 y=0
+    position x=2560 y=0
     scale 1.5
 }
 
@@ -50,7 +50,7 @@ output-port "DP-1" {
 
 output-device "Office Monitor" {
     match make="GSM" model="LG ULTRAGEAR+" serial="502NTZN59813"
-    mode "3840x2160@120"
+    mode "2560x1080@330"
     position x=0 y=0
     scale 1.0
     vrr "on-demand"
