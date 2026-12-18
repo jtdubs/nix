@@ -49,8 +49,10 @@ tooltip label {
 #tray,
 #clock,
 #battery,
+#power-profiles-daemon,
 #pulseaudio,
 #backlight,
+#bluetooth,
 #network,
 #custom-mullvad,
 #custom-leaf {
@@ -101,4 +103,21 @@ tooltip label {
     background-color: #${palette.auroraYellow};
     color: #${palette.night0};
     font-weight: bold;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #${palette.night3};
+}
+
+#bluetooth.connected {
+    color: #${palette.frost2};
+}
+
+#power-profiles-daemon.performance {
+    color: #${palette.auroraOrange};
+}
+
+#power-profiles-daemon.power-saver {
+    color: #${palette.auroraGreen};
 }

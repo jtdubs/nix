@@ -54,7 +54,7 @@
   # Themed Wayland / Sway desktop configs (rendered from theme/palette.json)
   xdg.configFile = {
     "alacritty/alacritty.toml".text = theme.render ../../config/alacritty/alacritty.toml;
-    "hypr/hypridle.conf".source = ../../config/hypr/hypridle.conf;
+    "hypr/hypridle.conf".source = lib.mkDefault ../../config/hypr/hypridle.conf;
     "hypr/hyprlock.conf".text = theme.render ../../config/hypr/hyprlock.conf;
     "leaf/config.kdl".text = theme.render ../../config/leaf/config.kdl;
     "mako/config".text = theme.render ../../config/mako/config;
@@ -125,6 +125,7 @@
     iwgtk
     libnotify
     mako
+    overskride
     pavucontrol
     pulseaudio
     seahorse
@@ -133,6 +134,7 @@
     tofi
     waybar
     wdisplays
+    wlopm
     wob
   ];
 }
